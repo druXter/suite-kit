@@ -5,7 +5,7 @@ Sammlung von Lücken, Feature-Ideen und möglichen neuen Tools, entstanden aus e
 bewertet (anstehend: eine Hochzeit und ein Ball mit Eintritt). Die Begründung steht jeweils am Anfang des Abschnitts.
 
 **Reihenfolge der angenommenen Ideen:** die Quick Wins Q5, Q3, L5 und L10 sind umgesetzt (2026-10-07), für den Ball
-L4 und L1 (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-TICKETS.md`), L2 und L3 für die Hochzeit (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-EINLADUNGEN.md`), am 2026-10-11 deren Nachzügler (Einlass und Alkohol pro Person, Küchenliste pro Tisch, Einladungen für Reihen) und N4 (Wunschliste, `rsvp-app/docs/KONZEPT-WUNSCHLISTE.md`). Am 2026-10-12 umgesetzt: N1 (Dienste/Schichten) als neues Tool „Schichten“ für den Winterball, Konzept in `schichten/docs/KONZEPT.md`, angebunden an rsvp-app und Zeitplan. Am 2026-10-13 kamen für den Zeitplan L15–L25 dazu, alle angenommen, ebenso die bisher zurückgestellten L6, L7, L11 und L12; am selben Tag umgesetzt: L15, L20, L24, danach L22, L18, L21 und L16. Am 2026-10-14 umgesetzt: L11, L19 und L17 im Zeitplan. Am 2026-10-15 umgesetzt: L8 Teil 2, die Vorlage aus L5 und L7 (Sitzungsmodus über alle drei Tools). Am 2026-10-17 nach einer Probesitzung zu L7 nachgezogen: Sitzungsleitung in einem Tab, Ein- und Auschecken ohne Scan und selbst, Tafel mit Ergebnissen. Am 2026-10-22 umgesetzt: L12 (Erinnerungen für Gäste per Push) im Zeitplan; am selben Tag L6 und L23 zurückgestellt, L25 verworfen. Am 2026-10-24 umgesetzt: Q6 (Bot-Schutz als eigener Proof-of-Work, suite-kit v0.8.0) und Q1 für Zeitplan und Schichten (suite-kit v0.9.0). Am 2026-10-25 umgesetzt: N6 (Wichteln) als neues Tool. Am 2026-10-29 umgesetzt: N9 (Inventur) als neues Tool, dazu L28 als offene Idee. Am 2026-10-30 kamen L29–L38, N10–N13 und Q8–Q13 als neue Ideen dazu (Bestandsaufnahme aller neun Tools); am selben Tag auf Wunsch des Nutzers umgesetzt: L29 (rsvp-app), L33 (nur Mehrheiten), Q8, Q10 (suite-kit v0.10.0) und Q11 (suite-kit v0.10.1). Am 2026-10-31 auf Wunsch des Nutzers umgesetzt: L30 und L31 (rsvp-app), danach L35 und L36 (Inventur), L37 (Wichteln) und L38 (Startseite und rsvp-app). Am 2026-11-02 auf Wunsch des Nutzers aufgenommen und umgesetzt: L39 (Bilderkennung per Foto in der Inventur), danach L40 (KI-Zusammenfassung im Abstimmungstool, gemeinsamer KI-Helfer `askAi` in suite-kit v0.11.0); L41–L43 aus derselben Durchsicht („Wo hilft KI in der Suite?“) als offene Ideen aufgenommen. Zurückgestellte Ideen werden neu bewertet, sobald ein Anlass sie braucht.
+L4 und L1 (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-TICKETS.md`), L2 und L3 für die Hochzeit (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-EINLADUNGEN.md`), am 2026-10-11 deren Nachzügler (Einlass und Alkohol pro Person, Küchenliste pro Tisch, Einladungen für Reihen) und N4 (Wunschliste, `rsvp-app/docs/KONZEPT-WUNSCHLISTE.md`). Am 2026-10-12 umgesetzt: N1 (Dienste/Schichten) als neues Tool „Schichten“ für den Winterball, Konzept in `schichten/docs/KONZEPT.md`, angebunden an rsvp-app und Zeitplan. Am 2026-10-13 kamen für den Zeitplan L15–L25 dazu, alle angenommen, ebenso die bisher zurückgestellten L6, L7, L11 und L12; am selben Tag umgesetzt: L15, L20, L24, danach L22, L18, L21 und L16. Am 2026-10-14 umgesetzt: L11, L19 und L17 im Zeitplan. Am 2026-10-15 umgesetzt: L8 Teil 2, die Vorlage aus L5 und L7 (Sitzungsmodus über alle drei Tools). Am 2026-10-17 nach einer Probesitzung zu L7 nachgezogen: Sitzungsleitung in einem Tab, Ein- und Auschecken ohne Scan und selbst, Tafel mit Ergebnissen. Am 2026-10-22 umgesetzt: L12 (Erinnerungen für Gäste per Push) im Zeitplan; am selben Tag L6 und L23 zurückgestellt, L25 verworfen. Am 2026-10-24 umgesetzt: Q6 (Bot-Schutz als eigener Proof-of-Work, suite-kit v0.8.0) und Q1 für Zeitplan und Schichten (suite-kit v0.9.0). Am 2026-10-25 umgesetzt: N6 (Wichteln) als neues Tool. Am 2026-10-29 umgesetzt: N9 (Inventur) als neues Tool, dazu L28 als offene Idee. Am 2026-10-30 kamen L29–L38, N10–N13 und Q8–Q13 als neue Ideen dazu (Bestandsaufnahme aller neun Tools); am selben Tag auf Wunsch des Nutzers umgesetzt: L29 (rsvp-app), L33 (nur Mehrheiten), Q8, Q10 (suite-kit v0.10.0) und Q11 (suite-kit v0.10.1). Am 2026-10-31 auf Wunsch des Nutzers umgesetzt: L30 und L31 (rsvp-app), danach L35 und L36 (Inventur), L37 (Wichteln) und L38 (Startseite und rsvp-app). Am 2026-11-02 auf Wunsch des Nutzers aufgenommen und umgesetzt: L39 (Bilderkennung per Foto in der Inventur), danach L40 (KI-Zusammenfassung im Abstimmungstool, gemeinsamer KI-Helfer `askAi` in suite-kit v0.11.0); L41–L43 aus derselben Durchsicht („Wo hilft KI in der Suite?“) als offene Ideen aufgenommen. Am 2026-12-10 auf Wunsch des Nutzers aufgenommen: N16 (Live-Ticker), Konzept in `KONZEPT-TICKER.md`. Zurückgestellte Ideen werden neu bewertet, sobald ein Anlass sie braucht.
 
 **Status:** `offen` (noch nicht bewertet) · `angenommen` · `in Arbeit` · `umgesetzt` · `zurückgestellt` · `verworfen`
 (verworfene Ideen bleiben mit Begründung stehen, damit sie nicht wieder auftauchen).
@@ -77,6 +77,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N13](#n13-rundbrief) | Rundbrief mit An- und Abmeldung (Fachschaft, Verein) | neu (oder listmonk) | M | offen |
 | [N14](#n14-haushaltsbuch) | Neues Tool: Haushaltsbuch (Buchungen offline, Kontoauszug-Abgleich, Forderungen mit GiroCode, Depot, haushaltsbuch.ramonroeser.de) | neu (haushaltsbuch) | L | umgesetzt |
 | [N15](#n15-fints-im-haushaltsbuch) | FinTS-Abruf im Haushaltsbuch (Umsätze direkt von der Bank) | haushaltsbuch | M–L | offen (wartet auf Registrierung) |
+| [N16](#n16-live-ticker) | Neues Tool: Live-Ticker (Team schreibt, Zeitplan, Abstimmungstool und rsvp-app melden automatisch) | neu (ticker) + zeitplan, abstimmungstool, rsvp-app | L | offen (Konzept) |
 | [Q1](#q1-einmal-anlegen-überall-verknüpfen) | Einmal anlegen, überall verknüpfen | rsvp-app, zeitplan, schichten (seating später) | M je Paar | umgesetzt (ohne Seating) |
 | [Q2](#q2-mehrsprachigkeit) | Mehrsprachigkeit (mindestens Deutsch/Englisch) | alle Tools | L | zurückgestellt |
 | [Q3](#q3-fotos-der-gäste-über-immich) | Fotos der Gäste über Immich statt eigener App | rsvp-app / zeitplan | S | umgesetzt |
@@ -103,9 +104,9 @@ Die Suite deckt den Kern **anmelden → entscheiden → platzieren → Ablauf st
 | Winterball | L1, L3, L4, N1, L23, L29, L30, L34, L36 |
 | Hochzeit | L2, L3, N4, N5, Q3, L15, L16, L18, L22, L32, L38, N11, N12 |
 | Workshops, Ersti-Woche, Barcamp, Tag der offenen Tür | L6 (+ abstimmungstool für Session-Vorschläge) |
-| Mitgliederversammlung, Fachschaft, StuPa | L7, L24, L33, L40 |
+| Mitgliederversammlung, Fachschaft, StuPa | L7, L24, L33, L40, N16 |
 | Freizeiten, Ersti-Fahrt, Vereinsausflug | N5, N3, Zimmerverteilung über seating `ASSIGNED` (schon möglich) |
-| Turniere, Spieleabend, Sportfest | N2 |
+| Turniere, Spieleabend, Sportfest | N2, N16 |
 | Internationales Publikum | Q2 |
 | Equipment und Räume (AStA, Fachschaft, Verein) | L35, L39, N10 |
 | Alltag einer Fachschaft oder eines Vereins | L29, N13, Q12, Q13 |
@@ -1162,6 +1163,23 @@ Einzelne sind enthalten, Gruppen-Abrechnung bleibt draußen.
 **Idee:** Knopf „Umsätze abrufen“ statt Datei-Import: FinTS 3.0 mit PIN/TAN (ING: `https://fints.ing.de/fints/`,
 Freigabe in der Banking-App), Ergebnis geht durch denselben Import und Abgleich. Zugangsdaten werden nie gespeichert,
 die PIN nur für den einen Abruf eingegeben.
+
+### N16: Live-Ticker
+
+*Aufgenommen 2026-12-10 auf Wunsch des Nutzers.* **Stand: offen**, Konzept in
+[KONZEPT-TICKER.md](KONZEPT-TICKER.md) mit sieben offenen Entscheidungen (Abschnitt 12).
+
+**Szenario:** Sitzungen (StuPa, Mitgliederversammlung), Feiern, Sportereignisse - ein Team berichtet live, das
+Publikum liest ohne Anmeldung, ein Beamer zeigt die Tafel.
+
+**Idee:** Eigenes Tool, das allein vollständig ist: Beiträge von Moderator\*innen und Verwaltungskonten, am Beitrag
+optional Kürzel oder voller Name, Tafel mit Schlüssel (aus der Sitzungs-Tafel übernommen), Einbettung, Export.
+Andere Tools melden **Ereignisse, keine Texte** über einen neuen Vertrag `ticker-event` in suite-kit: Zeitplan
+(TOP beginnt/endet, Durchsagen), Abstimmungstool (Abstimmung läuft, Ergebnis, Beschlussfähigkeit), rsvp-app (Kommen
+und Gehen als Sammelbeitrag, Namen nur mit Freigabe auf beiden Seiten). Je Quelle und Art sofort oder als Vorschlag.
+
+**Abgrenzung:** Nicht als Reiter im Zeitplan, weil ein Ticker ohne Ablauf auskommen muss (Sport). Die Turnierformen
+bleiben N2.
 
 ---
 
