@@ -1167,7 +1167,9 @@ die PIN nur für den einen Abruf eingegeben.
 ### N16: Live-Ticker
 
 *Aufgenommen 2026-12-10 auf Wunsch des Nutzers.* **Stand: offen**, Konzept in
-[KONZEPT-TICKER.md](KONZEPT-TICKER.md) mit sieben offenen Entscheidungen (Abschnitt 12).
+[KONZEPT-TICKER.md](KONZEPT-TICKER.md). Entscheidungen des Nutzers vom selben Tag in Abschnitt 12: AStA-Instanz,
+Kürzel als Vorgabe, Kommen und Gehen auch mit Namen, Sport mit mehreren Spielen (Bierpong-Turniere) schon in Phase 1,
+keine Kommentare, dazu ein Zugang nur eingebettet für hochschulöffentliche Sitzungen im Uni-CMS.
 
 **Szenario:** Sitzungen (StuPa, Mitgliederversammlung), Feiern, Sportereignisse - ein Team berichtet live, das
 Publikum liest ohne Anmeldung, ein Beamer zeigt die Tafel.

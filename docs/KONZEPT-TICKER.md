@@ -1,7 +1,7 @@
 # Live-Ticker – Konzept (Entwurf)
 
 Stand: 2026-12-10, Idee [N16](IDEEN.md#n16-live-ticker) aus `IDEEN.md`. Noch kein Repo - beim Anlegen wandert diese
-Datei als `docs/KONZEPT.md` ins neue Repo `ticker`. Offene Fragen an den Nutzer stehen in Abschnitt 12.
+Datei als `docs/KONZEPT.md` ins neue Repo `ticker`. Entscheidungen des Nutzers und noch Offenes stehen in Abschnitt 12.
 
 ## 0. Ziel und Grundsätze
 
@@ -12,7 +12,7 @@ liest ihn, wer den Link hat. Andere Tools der Suite können Beiträge **automati
 | --- | --- | --- |
 | Sitzung (StuPa, Mitgliederversammlung, Fachschaftsrat) | Wortbeiträge, Anträge, Stimmung | TOP beginnt/endet (Zeitplan), Abstimmung läuft/Ergebnis, Beschlussfähigkeit (Abstimmungstool), Kommen und Gehen (rsvp-app) |
 | Feier (Hochzeit, Winterball, Sommerfest) | Fotos, Grüße, Hinweise | Programmpunkte und Durchsagen (Zeitplan) |
-| Sport (Turnier, Sportfest, Spiel) | Spielstand, Spielminute, Tore, Karten | - (Spielstand über Schnellknöpfe im Ticker) |
+| Sport (Bierpong-Turnier, Sportfest, Spiel) | Spielstände, Spielminute, Tore, Karten | - (Spielstände über Schnellknöpfe im Ticker) |
 
 **Grundsätze**
 
@@ -54,9 +54,15 @@ braucht Beiträge mit Autor, Bild, Bearbeitungsverlauf und Quellen aus drei Tool
   höchstens 2000 Zeichen.
 * **Bild:** ein Bild je Beitrag mit Pflicht-Alt-Text, verkleinert und ohne Metadaten
   (`startseite/app/lib/images.ts`, sharp). Optional, pro Ticker abschaltbar.
-* **Spielstand** (Sport): Heim/Gast mit Namen, Stand, Abschnitt („2. Halbzeit“), Spielminute am Beitrag („67'“).
-  Schnellknöpfe „Tor Heim“, „Tor Gast“, „Karte“, „Wechsel“, „Abpfiff“ legen einen Beitrag an und ändern den Stand im
-  Kopf des Tickers. Ein Tor zurücknehmen ist ein eigener Beitrag, nichts verschwindet still.
+* **Spielstand** (Sport, ab Phase 1): Ein Ticker hat **beliebig viele Spiele**, damit auch ein Turnier passt, bei dem
+  mehrere Spiele gleichzeitig laufen (Bierpong an vier Tischen). Ein Spiel hat zwei Seiten mit Namen, einen Stand, einen
+  Zustand (angesetzt, läuft, beendet) und optional einen Ort („Tisch 3“) und einen Abschnitt („2. Halbzeit“). Ein
+  einzelnes Fußballspiel ist ein Ticker mit einem Spiel. Schnellknöpfe je Spiel („+1 links“, „+1 rechts“, „Start“,
+  „Ende“; bei Fußball zusätzlich „Karte“, „Wechsel“) legen einen Beitrag an und ändern den Stand. Eine Spielminute
+  („67'“) steht am Beitrag, wenn das Spiel eine Uhr hat. Ein Punkt zurücknehmen ist ein eigener Beitrag, nichts
+  verschwindet still. Der Kopf des Tickers zeigt die laufenden Spiele, darunter die Ergebnisse der beendeten.
+  **Nicht enthalten** sind Turnierbäume, Gruppentabellen und Auslosung. Die bleiben N2, die Paarungen trägt das Team
+  von Hand ein.
 * **Automatisch:** aus einem Ereignis einer Quelle (Abschnitt 6). Zeigt statt des Autors die Quelle („🗳️ Abstimmung“,
   „🕒 Tagesordnung“, „👥 Anwesenheit“).
 
@@ -116,11 +122,57 @@ Browser stehen („Stand 18:42, keine Verbindung“). Long-Polling wie bei den L
 **Last:** Unverändert heißt `304`, ohne Datenbankabfrage über einen Zähler je Ticker im Speicher. 300 Zuschauende
 mit Polling alle 10 Sekunden sind 30 Anfragen pro Sekunde, fast alle `304`. Für öffentliche Ticker könnte der
 Endpunkt zusätzlich `Cache-Control: public, max-age=5` senden. Dann beantwortet Cloudflare die meisten Anfragen, aber
-nur mit einer passenden Cache-Regel (offene Entscheidung 7).
+nur mit einer passenden Cache-Regel. Das ist vorerst nicht geplant (Abschnitt 12, „Cloudflare-Cache“), für `CODE`, `EMBED` und
+`ACCOUNT` kommt es nie in Frage.
 
-**Zugang** pro Ticker: `PUBLIC` (jede\*r mit Link), `CODE` (Zugangscode, gedrosselt wie Login, danach Gast-Cookie wie
-im Zeitplan), `ACCOUNT` (nur das Team, für interne Ticker). Der Zugang „nur mit Zusage“ über rsvp-app wie im Zeitplan
-kommt später.
+**Zugang** pro Ticker:
+
+| Zugang | Bedeutung |
+| --- | --- |
+| `PUBLIC` | jede\*r mit Link |
+| `CODE` | Zugangscode, gedrosselt wie Login, danach Gast-Cookie wie im Zeitplan |
+| `EMBED` | **nur eingebettet auf freigegebenen Seiten**, z. B. einer Seite im Uni-CMS hinter dem Uni-Login (Abschnitt 4.1) |
+| `ACCOUNT` | nur das Team, für interne Ticker |
+
+Der Zugang „nur mit Zusage“ über rsvp-app wie im Zeitplan kommt später.
+
+### 4.1 Zugang nur eingebettet (`EMBED`)
+
+**Anlass:** Sitzungen sind oft nur hochschulöffentlich. Der Ticker soll in einer Seite im Uni-CMS stehen, die nur nach
+dem Uni-Login erreichbar ist. Die Uni-Anmeldung übernimmt also das CMS, der Ticker kennt sie nicht.
+
+**Einstellungen:** Liste der erlaubten Seiten als Origins (z. B. `https://www.uni-koblenz.de`, nur `https`) und ein
+**Einbett-Schlüssel**. Er entsteht auf Klick, lässt sich neu erzeugen (der alte gilt sofort nicht mehr) und abschalten,
+wie der Tafel-Schlüssel. Die Einstellungen zeigen den fertigen Code zum Einfügen ins CMS:
+`<iframe src="https://ticker.campus-koblenz.app/<slug>/embed?k=…" title="Live-Ticker …">`.
+
+**Drei Prüfungen bei jedem Aufruf von Seite und Polling-Endpunkt:**
+
+1. **Schlüssel** in der Adresse. Ohne oder mit falschem Schlüssel: 404, wie ein unbekannter Ticker.
+2. **Nur im Rahmen:** Der Browser meldet bei jedem Aufruf `Sec-Fetch-Dest`. Die Seite liefert Inhalt nur bei `iframe`,
+   der Polling-Endpunkt nur bei `Sec-Fetch-Site: same-origin`. Wer die Adresse direkt im Browser öffnet, sieht „Dieser
+   Ticker ist nur auf der Seite der Veranstaltenden zu sehen“, ohne Beiträge.
+3. **Nur auf den erlaubten Seiten:** `Content-Security-Policy: frame-ancestors <erlaubte Origins>`. Bettet eine andere
+   Seite den Ticker ein, zeigt der Browser ihn nicht an.
+
+**Was das schützt und was nicht:** Den Schlüssel sieht nur, wer die CMS-Seite öffnen kann, also wer an der Uni
+angemeldet ist. Gegen Mitlesen über Suchmaschinen, weitergeleitete Links und fremde Seiten reicht das. Wer den
+Schlüssel aus dem Quelltext der CMS-Seite kopiert, kann die Beiträge aber mit einem Skript abrufen: Die Prüfungen 2
+und 3 setzt der Browser durch, ein Skript sendet beliebige Header. Wird so ein Leck bekannt, hilft ein neuer
+Schlüssel (dann im CMS den neuen Code einsetzen). Mehr Schutz gäbe nur eine eigene Anmeldung über das Uni-SSO
+(Shibboleth). Das bräuchte eine Registrierung bei der Uni-IT und kommt nur, wenn es wirklich nötig wird. Für
+„hochschulöffentlich“ ist der Schlüssel angemessen. Die Einstellungen sagen das an Ort und Stelle.
+
+**Außerdem in diesem Modus:**
+* Kein Feed, kein Cloudflare-Cache, Header `NOT_STORED` und `Referrer-Policy: no-referrer`, damit der Schlüssel nicht
+  über Links abfließt.
+* Die Tafel bleibt mit ihrem eigenen Schlüssel möglich, für den Beamer im Sitzungssaal.
+* Kein Cookie nötig: Der Schlüssel steht in der Adresse des iFrames und wird beim Polling mitgeschickt. Das ist
+  wichtig, weil Browser Cookies in fremden iFrames sperren.
+* Ältere Browser ohne `Sec-Fetch-Dest` (Safari vor 16.4) sehen nur den Hinweis statt der Beiträge. Lieber das als
+  eine Lücke.
+* **Vorher mit dem CMS klären:** Erlaubt das Uni-CMS iFrames von `ticker.campus-koblenz.app`? Manche Systeme lassen
+  nur freigegebene Domains zu (eigene `frame-src`-Regel des CMS).
 
 ## 5. Tafel: aus der Monitor-Ansicht übernommen
 
@@ -135,7 +187,7 @@ Die Tafel ist die dritte nach der Zeitplan-Tafel und der Sitzungs-Tafel im Absti
   Sitzungs-Tafel des Abstimmungstools: kein Secret, nichts gespeichert, 5 Sekunden zwischengespeichert. Die
   Beschlussfähigkeit zeigt die Kopfleiste aus dem letzten Ereignis `quorum` (Abschnitt 6.3), ohne neuen Endpunkt im
   Abstimmungstool.
-* **Sport:** Der Spielstand ersetzt die Kopfleiste.
+* **Sport:** Die laufenden Spiele mit Stand und Ort ersetzen die Kopfleiste, bei vielen Spielen in zwei Spalten.
 
 **In die Gegenrichtung:** Die Sitzungs-Tafel im Abstimmungstool bekommt optional eine Spalte „Ticker“ mit den
 neuesten drei Beiträgen. Sie liest den öffentlichen Endpunkt des Tickers auf dieselbe Weise wie den Zeitplan. So
@@ -256,16 +308,22 @@ model Ticker {
   description   String?
   ownerId       String
   status        String   @default("DRAFT")     // DRAFT | LIVE | ENDED
-  access        String   @default("PUBLIC")    // PUBLIC | CODE | ACCOUNT
+  access        String   @default("PUBLIC")    // PUBLIC | CODE | EMBED | ACCOUNT
   codeHash      String?
   boardKey      String?                        // Tafel-Schlüssel (Abschnitt 5)
+  embedKey      String?                        // Einbett-Schlüssel (Abschnitt 4.1)
+  embedOrigins  Json     @default("[]")        // erlaubte Seiten für EMBED, z. B. ["https://www.uni-koblenz.de"]
   authorDisplay String   @default("SHORT")     // NONE | SHORT | FULL
   allowImages   Boolean  @default(true)
   showNames     Boolean  @default(false)       // Namen aus rsvp-app (Abschnitt 6.3)
-  score         Json?                          // Sport: { home, away, homeScore, awayScore, period }
   startsAt      DateTime?
   endsAt        DateTime?
   version       Int      @default(0)           // steigt bei jeder Änderung -> ETag
+}
+
+model Match {              // Sport: ein Spiel (Abschnitt 2)
+  id String; tickerId String; left String; right String; leftScore Int; rightScore Int
+  state String /* PLANNED | LIVE | DONE */; place String?; period String?; clockStartedAt DateTime?; position Int
 }
 
 model TickerMember { tickerId String; accountId String; role String /* CO_OWNER | MODERATOR */; canEditAll Boolean; canApprove Boolean }
@@ -278,6 +336,7 @@ model Post {
   body        String?                        // Markdown, max. 2000
   imageId     String?
   imageAlt    String?
+  matchId     String?                        // Sport: zu welchem Spiel
   minute      String?                        // Sport: "67'", "90'+2"
   authorId    String?                        // null bei AUTO
   sourceId    String?
@@ -302,7 +361,7 @@ Alles aus `KONVENTIONEN.md` gilt (Sitzungen, Rechte je Aktion, 404, Header, Dros
 den Ticker im Besonderen:
 
 * **Öffentlich schreibt nur das Team.** Es gibt kein öffentliches Formular, darum ist kein Bot-Schutz nötig.
-  Kommentare von Zuschauenden gibt es bewusst nicht (offene Entscheidung 6).
+  Kommentare von Zuschauenden gibt es bewusst nicht (entschieden, Abschnitt 12).
 * **Markdown** nur über den Renderer der Startseite: kein HTML, Links nur `http(s)`/`mailto`, `rel="nofollow ugc"`.
   Kein `dangerouslySetInnerHTML`.
 * **Bilder:** Größe begrenzen, Format über den Inhalt prüfen, mit sharp neu kodieren und dabei die Metadaten entfernen
@@ -312,7 +371,11 @@ den Ticker im Besonderen:
   begrenzt.
 * **Header:** Ticker und Einbettung `EMBEDDABLE`, Redaktion und Einstellungen `PRIVATE_PAGE`, Tafel `SECRET_URL_PAGE`,
   `/api/sources/*` `no-store`. Bei Zugang `CODE` oder `ACCOUNT` sind Ticker und Feed `NOT_STORED`, der Feed gar nicht
-  verfügbar.
+  verfügbar. Bei `EMBED` statt `EMBEDDABLE` nur `frame-ancestors` mit den erlaubten Seiten, dazu `NOT_STORED` und
+  `no-referrer` (Abschnitt 4.1). Der E2E-Test der Header prüft alle vier Zugänge.
+* **`EMBED` testen** mit Positivkontrolle: Mit Schlüssel und `Sec-Fetch-Dest: iframe` kommen Beiträge. Ohne
+  Schlüssel, mit altem Schlüssel, mit `document` oder ohne den Header kommen keine. Der Polling-Endpunkt lehnt
+  `cross-site` ab.
 * **Drosselung** auch fürs Team: 30 Beiträge pro Minute und Konto, gegen hängende Knöpfe und doppelte Bilder.
 
 ## 9. Datenschutz
@@ -335,6 +398,10 @@ den Ticker im Besonderen:
 
 * Repo `ticker`, Adresse `ticker.ramonroeser.de`, **Port 3017**: 3015 und 3016 belegen die AStA-Instanzen von
   Wichteln und Schichten. In `TOOLS` von `scripts/auskunft.sh` und `scripts/update-apps.mjs` eintragen.
+* **AStA-Instanz** `~/ticker-asta` unter `ticker.campus-koblenz.app`, **Port 3018**, wie `wichteln-asta` und
+  `schichten-asta`: derselbe Code, eigene `.env` (Impressum AStA, SMTP der Uni), eigene Datenbank. Für die
+  hochschulöffentlichen Sitzungen mit Zugang `EMBED` im Uni-CMS. Anbindungen dort nur, wenn es auch die anderen Tools
+  als AStA-Instanz gibt (heute nur Schichten und Wichteln, die beide nichts melden).
 * Docker wie alle Tools (`node:22-alpine`, `USER node`, `127.0.0.1:3017:3000`, `proxy_net`), Kuma-Monitore für
   Erreichbarkeit, `cleanup` und Backup.
 * `.env`: Grundlage, Impressum, Mail (Einladungen), optional Push und die Paare aus Abschnitt 6.1.
@@ -344,23 +411,34 @@ den Ticker im Besonderen:
 
 | Phase | Inhalt | Aufwand |
 | --- | --- | --- |
-| 1 | Ticker allein: Konten, Team mit Rollen, Text- und Bild-Beiträge, Autor-Anzeige, Ansicht mit Polling, Tafel, Einbettung, Export, Verlauf, Zugang, `cleanup`, `auskunft.js`, Datenschutz, Tests | L |
+| 1 | Ticker allein: Konten, Team mit Rollen, Text- und Bild-Beiträge, Autor-Anzeige, Ansicht mit Polling, Tafel, Einbettung, Export, Verlauf, alle vier Zugänge inklusive `EMBED`, **Spiele mit Spielständen**, `cleanup`, `auskunft.js`, Datenschutz, Tests; AStA-Instanz | L |
 | 2 | suite-kit v0.18.0 (Vertrag `ticker-event`, Uhr und Polling-Hook in `suite-kit/ui`); **Zeitplan** als erste Quelle (TOPs, Durchsagen), Kopfleiste auf der Tafel | M |
 | 3 | **Abstimmungstool**: Abstimmungen, Ergebnisse, Beschlussfähigkeit; Ticker-Spalte auf der Sitzungs-Tafel | M |
 | 4 | **rsvp-app**: Kommen und Gehen als Sammelbeitrag, Namen mit doppelter Freigabe, Typ `ticker` in den verknüpften Tools, „Im Ticker anlegen“ (Q1) | M |
-| 5 | Sport-Kopf mit Schnellknöpfen, Push bei wichtigen Beiträgen, Atom-Feed, Startseite-Block | M |
+| 5 | Push bei wichtigen Beiträgen, Atom-Feed, Startseite-Block | S–M |
 
 Bewusst **später oder nie:** KI-Entwurf eines Berichts oder Protokolls aus dem Ticker (`askAi`, je Ticker
 einschaltbar, ohne Namen), Weitergabe an Discord (Q12), Kommentare und Fragen von Zuschauenden, Turnierbäume (das
 bleibt N2).
 
-## 12. Offene Entscheidungen
+## 12. Entscheidungen
 
-1. **Name und Adresse:** „Ticker“ unter `ticker.ramonroeser.de`? Braucht der AStA eine eigene Instanz unter
-   `*.campus-koblenz.app` (StuPa-Sitzungen)?
-2. **Autor-Anzeige:** Vorgabe Kürzel, oder soll jede Person selbst entscheiden dürfen?
-3. **Vorgaben für automatische Beiträge:** wie in 6.4 (Sitzung sofort, Anwesenheit als Vorschlag)?
-4. **Kommen und Gehen mit Namen** überhaupt anbieten, oder nur Zahlen?
-5. **Sport** schon in Phase 1 (Spielstand, Minute) oder erst in Phase 5? Gibt es einen Anlass?
-6. **Kommentare von Zuschauenden:** bewusst nicht? Sonst bräuchte der Ticker Moderation und Bot-Schutz.
-7. **Cloudflare-Cache** für öffentliche Ticker einrichten, oder reicht `304` vom eigenen Server?
+**Entschieden vom Nutzer (2026-12-10):**
+
+1. **Name und Adresse:** „Ticker“ unter `ticker.ramonroeser.de`, dazu eine AStA-Instanz unter
+   `ticker.campus-koblenz.app` (Abschnitt 10).
+2. **Autor-Anzeige:** Vorgabe Kürzel, je Ticker umstellbar.
+3. **Automatische Beiträge:** Sitzungs-Ereignisse aus Zeitplan und Abstimmungstool erscheinen sofort, Kommen und Gehen
+   als Vorschlag (Abschnitt 6.4).
+4. **Kommen und Gehen auch mit Namen** anbieten, mit Freigabe auf beiden Seiten, ab Werk aus (Abschnitt 6.3).
+5. **Sport schon in Phase 1**, mit mehreren Spielen gleichzeitig für Turniere wie Bierpong (Abschnitt 2).
+6. **Keine Kommentare** von Zuschauenden.
+7. **Neu: Zugang nur eingebettet** (`EMBED`) für hochschulöffentliche Sitzungen im Uni-CMS (Abschnitt 4.1).
+
+**Noch offen:**
+
+* **Cloudflare-Cache** für öffentliche Ticker. Empfehlung: vorerst nicht. Der eigene Server beantwortet unveränderte
+   Stände mit `304` ohne Datenbankabfrage, das reicht für einige hundert Mitlesende. Einrichten erst, wenn ein großer
+   öffentlicher Anlass ansteht.
+* **Uni-CMS:** Erlaubt es iFrames von `ticker.campus-koblenz.app`, und unter welchem Origin laufen die Seiten
+   (für `frame-ancestors`)? Das klärt der Nutzer mit der Redaktion bzw. IT der Uni.
