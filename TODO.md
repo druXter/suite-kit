@@ -77,6 +77,20 @@ Datenschutzerklärung, Laufzeiten, Oberfläche), Befunde in docs/KONVENTIONEN.md
 - [x] Abstimmungstool, Seating, Zeitplan, Schichten, Termine, Inventur, Startseite, Haushaltsbuch - über v0.17.0
   erledigt (siehe unten)
 
+## v0.18.0: Vertrag `ticker-event`, Polling-Hook, Uhr und Wake Lock (10.12.2026)
+
+Live-Ticker Phase 2 (ticker `docs/KONZEPT.md` Abschnitt 14): `signTickerEvent`/`verifyTickerEvent`/`sendTickerEvent`
+in `suite-kit`, `usePolledView`, `useNow`, `useWakeLock`, `BoardClock` in `suite-kit/ui`. Nur hinzugefügt, nichts
+geändert - die übrigen Tools ziehen beim nächsten Update nach.
+
+- [x] Ticker (Quelle Zeitplan, Vorschläge, Kopfleiste der Tafel; Polling, Uhr und Wake Lock aus suite-kit)
+- [x] Zeitplan (meldet Ablauf und Durchsagen an verknüpfte Ticker; Gästeansicht und Tafel mit `usePolledView`, Tafel
+  mit `BoardClock` und neu mit Wake Lock)
+- [ ] Abstimmungstool: Sitzungs-Tafel auf `usePolledView`/`BoardClock`/`useWakeLock` umstellen (mit Phase 3 des Tickers)
+- [ ] Zeitplan: `tests/e2e/guest-alerts.spec.ts` „Neue Zeit nur live und ab der Schwelle“ scheitert kurz vor
+  Mitternacht (die verschobene Zeit liegt dann am nächsten Tag, die Mitteilung nennt den Wochentag) - Test auf eine
+  feste Tageszeit stellen
+
 ## v0.17.0: gemeinsame Regeln in allen Tools (16.11.2026)
 
 `clientIpFrom` und `normalizeEmail` als fertige Funktionen in `suite-kit/web`, dazu `suite-kit/rules` und die Tabelle

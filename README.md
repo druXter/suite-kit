@@ -291,6 +291,11 @@ Was jedes Tool braucht und überall gleich funktionieren muss, kommt aus suite-k
   * `signLinkedCreate`, `verifyLinkedCreate`, `readLinkedCreateResult`, `linkedCreateSlug` - rsvp-app lässt ein Tool
     ein verknüpftes Event anlegen (Idee Q1, `POST <Tool>/api/rsvp-create`, Regeln in KONVENTIONEN.md). Antworten
     `created`/`linked` mit dem Titel des Events im Tool (`title`, seit v0.16.0).
+  * `signTickerEvent`, `verifyTickerEvent`, `sendTickerEvent`, `readTickerEventData`, `parseTickerAdminUrl` - eine
+    Quelle meldet dem Live-Ticker ein Ereignis (Idee N16, `POST <Ticker>/api/sources/event`, Vertrag `ticker-event`,
+    seit v0.18.0): Art und Daten statt Text, stabile `ref` je Ereignis (wiederholt = aktualisieren, `retract` =
+    zurücknehmen), Versand höchstens 5 Sekunden ohne Wiederholung in `after()`. Arten bisher aus dem Zeitplan
+    (`agenda-started`, `agenda-ended`, `agenda-changed`, `announcement`).
   * `askAi`, `aiSettings`, `aiConfigured` - KI-Aufrufe über die OpenAI Responses API (`store: false`, Antwort als
     JSON nach festem Schema, keine Weiterleitungen, Fehler ins Log nur mit Statuscode und Fehlerkennung).
     Eingerichtet über `OPENAI_API_KEY`, optional `OPENAI_MODEL` (Voreinstellung `gpt-6-luna`),
@@ -300,6 +305,10 @@ Was jedes Tool braucht und überall gleich funktionieren muss, kommt aus suite-k
   `postMessage` (`{ type: 'suite:height', height }`) an die einbettende Seite und hebt dafür `min-height` am `<body>`
   auf (`html[data-suite-embedded]` in theme.css). Gegenstück `readEmbedHeight(event, iframe)` für Einbettende: nimmt
   nur Nachrichten aus genau diesem iFrame und von dessen Origin an (genutzt von der Startseite).
+* `suite-kit/ui` (seit v0.18.0, für Gästeansichten und Tafeln): `usePolledView(url, initial, etag, { intervalMs })` -
+  Polling mit ETag, nur bei sichtbarem Tab, sofort beim Zurückkehren, letzter Stand ohne Netz (`connection`) und
+  `reload(url)` für „Ältere laden“; `useNow(stepMs)` - Uhrzeit erst im Browser, in Schritten; `useWakeLock()` -
+  Bildschirm einer Tafel bleibt an; `BoardClock` - Uhr einer Tafel in der Zeitzone des Anlasses.
 
 **Bot-Schutz (Proof-of-Work):** Nach dem Muster von ALTCHA, ohne Drittanbieter. Der Server wählt eine Zufallszahl bis
 50 000 und gibt nur `SHA-256(salt + zahl)` mit HMAC und Ablaufzeit heraus; der Browser probiert die Zahlen per

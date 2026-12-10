@@ -49,7 +49,7 @@ man hier und zieht dann alle Tools nach, nicht umgekehrt.
   `suite-kit`), **`USER node`** (nie root), `npm ci`, `npx prisma generate` und `npm run build` im Image, beim
   Start `npx prisma db push --skip-generate && npm start`. Im Container lauscht Next auf 3000.
 * **Ports auf dem Server:** 3005 rsvp-app, 3006 Abstimmungstool, 3007 Seating, 3008 Zeitplan, 3009 Schichten,
-  3010 Wichteln, 3011 Termine, 3012 Startseite, 3013 Inventur, 3014 Haushaltsbuch, 3015 und 3016 die AStA-Instanzen von Wichteln und Schichten (`~/wichteln-asta`, `~/schichten-asta`), 3017 Ticker, 3018 dessen AStA-Instanz (`~/ticker-asta`). Das nächste Tool bekommt 3019 und gehört außerdem in die Liste `TOOLS` in `scripts/auskunft.sh` und `scripts/update-apps.mjs` (sonst fehlt es bei Auskunft, Löschung und beim Verteilen neuer Versionen). **Nur an `127.0.0.1` binden** (`"127.0.0.1:<port>:3000"`): Von außen kommt alles über
+  3010 Wichteln, 3011 Termine, 3012 Startseite, 3013 Inventur, 3014 Haushaltsbuch, 3017 Ticker. Das nächste Tool bekommt 3019 und gehört außerdem in die Liste `TOOLS` in `scripts/auskunft.sh` und `scripts/update-apps.mjs` (sonst fehlt es bei Auskunft, Löschung und beim Verteilen neuer Versionen). AStA-Instanzen (derselbe Code, eigenes Verzeichnis mit `build: ../<tool>`, nicht in `TOOLS`): 3015 Wichteln (`~/wichteln-asta`), 3016 Schichten (`~/schichten-asta`), 3018 Ticker (`~/ticker-asta`). **Nur an `127.0.0.1` binden** (`"127.0.0.1:<port>:3000"`): Von außen kommt alles über
   den Cloudflare-Tunnel (`cloudflared` auf dem Host, Ziel `http://127.0.0.1:<port>`). Ein Port auf allen Schnittstellen
   wäre über die öffentliche IPv6 des Servers direkt erreichbar - am Tunnel vorbei, mit selbst gesetztem
   `X-Forwarded-For`, also auch an der IP-Drosselung vorbei.
@@ -107,10 +107,11 @@ gälte eine Nachricht der einen Anbindung auch in der anderen). Das später ange
 | rsvp-app ↔ Schichten | `SHIFTS_SECRET` | `RSVP_SHIFTS_SECRET` |
 | rsvp-app ↔ Wichteln | `WICHTELN_SECRET` | `RSVP_WICHTELN_SECRET` |
 | Zeitplan ↔ Schichten | `SHIFTS_SECRET` | `TIMELINE_SHIFTS_SECRET` |
+| Zeitplan ↔ Ticker | `TICKER_SECRET` | `TIMELINE_TICKER_SECRET` |
 | rsvp-app ↔ Abstimmungstool | `POLL_VERIFICATION_SECRET` | `RSVP_VERIFICATION_SECRET` (ältere Benennung, bleibt) |
 
 Partner-Adressen heißen nach dem Partner: `RSVP_APP_BASE_URL`, `SEATING_BASE_URL`, `TIMELINE_BASE_URL`,
-`SHIFTS_BASE_URL`, `WICHTELN_BASE_URL`, `ABSTIMMUNGSTOOL_BASE_URL`. Ausnahme: Das Abstimmungstool nennt Zeitplan `ZEITPLAN_BASE_URL`
+`SHIFTS_BASE_URL`, `WICHTELN_BASE_URL`, `ABSTIMMUNGSTOOL_BASE_URL`, `TICKER_BASE_URL`. Ausnahme: Das Abstimmungstool nennt Zeitplan `ZEITPLAN_BASE_URL`
 (bleibt, Umbenennen bräche bestehende Installationen).
 
 ## Sicherheit
