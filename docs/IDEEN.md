@@ -64,6 +64,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [L43](#l43-allergene-als-auswahl) | Allergene als Auswahl statt Freitext (Küchenübersicht ohne KI) | rsvp-app | S–M | offen |
 | [L44](#l44-standort-knopf-im-ticker) | Knopf „📍 Standort“ in der Eingabe des Tickers (Ortsname über OpenStreetMap) | ticker | S | umgesetzt |
 | [L45](#l45-live-standort-im-ticker) | Live-Standort im Ticker (Kasten mit letzter Position, z.B. per OwnTracks) | ticker | M | offen |
+| [L46](#l46-mehrere-kalender-in-termine) | Mehrere Kalenderverbindungen in Termine, auch SOGo (Uni) und andere CalDAV-Server | termine | M | umgesetzt |
 | [N1](#n1-dienste--schichten) | Neues Tool: Dienste/Schichten | neu (schichten) | L | umgesetzt |
 | [N2](#n2-wertung--scoreboard) | Neues Tool: Wertung/Scoreboard (Quiz, Turniere) | neu | L | zurückgestellt |
 | [N3](#n3-kasse--abrechnung) | Neues Tool: Kasse/Abrechnung (Kostenteilung) | neu | M–L | verworfen |
@@ -987,6 +988,17 @@ Zugangscode oder „nur das Team“.
 **Offene Fragen:** Quelle der Position - im Browser (`watchPosition`, nur solange die Seite offen und das Handy
 entsperrt ist; iOS stoppt sofort) oder per App wie OwnTracks (sendet im Hintergrund an eine geheime Adresse des
 Tickers)? Nur Letzteres taugt unterwegs. Ankunftszeit bräuchte einen Routing-Dienst - eher ein Textbaustein.
+
+### L46: Mehrere Kalender in Termine
+
+*Aufgenommen und umgesetzt 2026-12-11 auf Wunsch des Nutzers.* **Stand: umgesetzt** (termine `b77f0e1`).
+
+Ein Konto in Termine verbindet bis zu zehn Kalender: Nextcloud (mit Talk) und andere CalDAV-Server wie den
+SOGo-Kalender der Uni (`sogo.uni-koblenz.de`, Adresse über `/.well-known/caldav`). Ziel- und Konfliktkalender einer
+Buchungsseite kommen aus beliebigen Verbindungen, z.B. Termine in die Nextcloud, Vorlesungen aus SOGo blockieren.
+SOGo hat keine App-Passwörter; der Nutzer hat entschieden, dass dann das normale Passwort verschlüsselt gespeichert
+wird. Am selben Tag: Termine und Startseite nehmen Anmeldungen von rsvp-app an (`autoProvision: false`, Verknüpfen
+unter „Mein Konto“).
 
 ## Mögliche neue Tools
 
