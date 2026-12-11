@@ -28,6 +28,42 @@ test('Ticker-Ereignis: signieren und prüfen, alle Arten', () => {
   }
 })
 
+const assembly = { ...base, source: { type: 'assembly' as const, id: 'cmassembly12' }, ref: 'poll:cmpoll123456:closed' }
+const yesNo = [{ label: 'Ja', votes: 24 }, { label: 'Nein', votes: 3 }, { label: 'Enthaltung', votes: 2 }]
+
+test('Ticker-Ereignis: Arten des Abstimmungstools', () => {
+  const events: TickerEvent[] = [
+    { ...assembly, kind: 'vote-opened', data: { title: 'Antrag 3', secret: true } },
+    { ...assembly, kind: 'vote-closed', data: { title: 'Antrag 3', options: yesNo, voters: 29, rule: 'einfache Mehrheit', outcome: 'adopted' } },
+    { ...assembly, kind: 'vote-closed', data: { title: 'Wahl Vorsitz', options: [{ label: 'A', votes: 5 }, { label: 'B', votes: 7 }], voters: 12, rule: null, outcome: null } },
+    { ...assembly, kind: 'quorum', data: { present: 31, required: 25, met: true } },
+    { ...assembly, kind: 'retract', data: {} }
+  ]
+  for (const event of events) {
+    assert.deepEqual(verifyTickerEvent(signTickerEvent(event, TICKER, SECRET, { now: NOW }), expect), { ok: true, event }, event.kind)
+  }
+  // Der Zeitplan meldet keine Abstimmungen, das Abstimmungstool keinen Ablauf
+  assert.deepEqual(verifyTickerEvent(signTickerEvent({ ...base, kind: 'quorum', data: { present: 1, required: 2, met: false } }, TICKER, SECRET, { now: NOW }), expect), { ok: false, reason: 'kind' })
+  assert.deepEqual(verifyTickerEvent(signTickerEvent({ ...assembly, kind: 'agenda-started', data: { title: 'TOP' } }, TICKER, SECRET, { now: NOW }), expect), { ok: false, reason: 'kind' })
+})
+
+test('Ticker-Ereignis: Daten des Abstimmungstools prüfen (nur Summen, Zusätzliches fällt weg)', () => {
+  const closed = { title: 'Antrag 3', options: yesNo, voters: 29, rule: 'einfache Mehrheit', outcome: 'adopted' }
+  assert.deepEqual(readTickerEventData('vote-closed', { ...closed, options: yesNo.map(o => ({ ...o, names: ['Anna'] })), names: ['Anna'] }), closed)
+  assert.deepEqual(readTickerEventData('vote-closed', { ...closed, rule: '', outcome: undefined }), { ...closed, rule: null, outcome: null })
+  for (const bad of [
+    { outcome: 'vertagt' }, { rule: null }, { options: [] }, { options: Array.from({ length: 26 }, (_, i) => ({ label: `O${i}`, votes: 0 })) },
+    { options: [{ label: 'Ja', votes: -1 }] }, { options: [{ label: '', votes: 1 }] }, { options: [{ label: 'Ja', votes: 1.5 }] }, { voters: '29' }, { title: '' }
+  ]) {
+    assert.equal(readTickerEventData('vote-closed', { ...closed, ...bad }), null, JSON.stringify(bad))
+  }
+  assert.deepEqual(readTickerEventData('vote-opened', { title: 'Antrag\n3', secret: false }), { title: 'Antrag 3', secret: false })
+  assert.equal(readTickerEventData('vote-opened', { title: 'Antrag 3' }), null)
+  assert.equal(readTickerEventData('quorum', { present: 3, required: 0, met: true }), null)
+  assert.equal(readTickerEventData('quorum', { present: 3, required: 2 }), null)
+  assert.deepEqual(readTickerEventData('quorum', { present: 0, required: 2, met: false, at: 'x' }), { present: 0, required: 2, met: false })
+})
+
 test('Ticker-Ereignis: feste Prüfnachricht (Format darf nicht auseinanderlaufen)', () => {
   assert.equal(signTickerEvent(started, TICKER, SECRET, { now: NOW }),
     'eyJ0eXAiOiJ0aWNrZXItZXZlbnQiLCJhdWQiOiJodHRwczovL3RpY2tlci5leGFtcGxlLmRlIiwidGlja2VySWQiOiJjbXRpY2tlcjEyMzQiLCJzb3VyY2UiOnsidHlwZSI6InRpbWVsaW5lIiwiaWQiOiJjbWV2ZW50MTIzNDUifSwicmVmIjoiaXRlbTpjbWl0ZW0xMjM0NTY6c3RhcnRlZCIsImF0IjoiMjAyNi0xMi0xMFQxNzo1OTozMC4wMDBaIiwia2luZCI6ImFnZW5kYS1zdGFydGVkIiwiZGF0YSI6eyJ0aXRsZSI6IlRPUCA0OiBIYXVzaGFsdCAyMDI3In0sImlhdCI6MTc5NjkyNTYwMCwiZXhwIjoxNzk2OTI1NzIwfQ.HmS0anmBNcd24Q1ja7oOzjP6vYtzofCcmpbLjON-k7E')

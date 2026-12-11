@@ -77,6 +77,16 @@ Datenschutzerklärung, Laufzeiten, Oberfläche), Befunde in docs/KONVENTIONEN.md
 - [x] Abstimmungstool, Seating, Zeitplan, Schichten, Termine, Inventur, Startseite, Haushaltsbuch - über v0.17.0
   erledigt (siehe unten)
 
+## v0.19.0: Abstimmungstool als Quelle des Tickers (11.12.2026)
+
+Live-Ticker Phase 3 (ticker `docs/KONZEPT.md` Abschnitt 15): Arten `vote-opened`, `vote-closed` (nur Summen je Option,
+Mehrheitsregel und Ergebnis) und `quorum` im Vertrag `ticker-event`, Quelle `assembly`. Nur hinzugefügt.
+
+- [x] Ticker (Quelle Abstimmungstool, Beschlussfähigkeit in der Kopfleiste der Tafel)
+- [x] Abstimmungstool (meldet Abstimmungen und Wechsel der Beschlussfähigkeit; Ticker-Spalte auf der Sitzungs-Tafel;
+  Tafel mit `BoardClock` und `useWakeLock`)
+- [ ] Zeitplan: bei Gelegenheit auf v0.19.0 (für den Zeitplan ändert sich nichts)
+
 ## v0.18.0: Vertrag `ticker-event`, Polling-Hook, Uhr und Wake Lock (10.12.2026)
 
 Live-Ticker Phase 2 (ticker `docs/KONZEPT.md` Abschnitt 14): `signTickerEvent`/`verifyTickerEvent`/`sendTickerEvent`
@@ -86,7 +96,8 @@ geändert - die übrigen Tools ziehen beim nächsten Update nach.
 - [x] Ticker (Quelle Zeitplan, Vorschläge, Kopfleiste der Tafel; Polling, Uhr und Wake Lock aus suite-kit)
 - [x] Zeitplan (meldet Ablauf und Durchsagen an verknüpfte Ticker; Gästeansicht und Tafel mit `usePolledView`, Tafel
   mit `BoardClock` und neu mit Wake Lock)
-- [ ] Abstimmungstool: Sitzungs-Tafel auf `usePolledView`/`BoardClock`/`useWakeLock` umstellen (mit Phase 3 des Tickers)
+- [x] Abstimmungstool: Sitzungs-Tafel mit `BoardClock` und `useWakeLock` (v0.19.0). `usePolledView` passt dort nicht:
+  Die Tafel ist eine Server-Seite und lädt über `router.refresh()` an der Versionsnummer nach.
 - [ ] Zeitplan: `tests/e2e/guest-alerts.spec.ts` „Neue Zeit nur live und ab der Schwelle“ scheitert kurz vor
   Mitternacht (die verschobene Zeit liegt dann am nächsten Tag, die Mitteilung nennt den Wochentag) - Test auf eine
   feste Tageszeit stellen

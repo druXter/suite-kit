@@ -108,6 +108,7 @@ gälte eine Nachricht der einen Anbindung auch in der anderen). Das später ange
 | rsvp-app ↔ Wichteln | `WICHTELN_SECRET` | `RSVP_WICHTELN_SECRET` |
 | Zeitplan ↔ Schichten | `SHIFTS_SECRET` | `TIMELINE_SHIFTS_SECRET` |
 | Zeitplan ↔ Ticker | `TICKER_SECRET` | `TIMELINE_TICKER_SECRET` |
+| Abstimmungstool ↔ Ticker | `TICKER_SECRET` | `ABSTIMMUNGSTOOL_TICKER_SECRET` |
 | rsvp-app ↔ Abstimmungstool | `POLL_VERIFICATION_SECRET` | `RSVP_VERIFICATION_SECRET` (ältere Benennung, bleibt) |
 
 Partner-Adressen heißen nach dem Partner: `RSVP_APP_BASE_URL`, `SEATING_BASE_URL`, `TIMELINE_BASE_URL`,

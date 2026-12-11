@@ -294,8 +294,9 @@ Was jedes Tool braucht und überall gleich funktionieren muss, kommt aus suite-k
   * `signTickerEvent`, `verifyTickerEvent`, `sendTickerEvent`, `readTickerEventData`, `parseTickerAdminUrl` - eine
     Quelle meldet dem Live-Ticker ein Ereignis (Idee N16, `POST <Ticker>/api/sources/event`, Vertrag `ticker-event`,
     seit v0.18.0): Art und Daten statt Text, stabile `ref` je Ereignis (wiederholt = aktualisieren, `retract` =
-    zurücknehmen), Versand höchstens 5 Sekunden ohne Wiederholung in `after()`. Arten bisher aus dem Zeitplan
-    (`agenda-started`, `agenda-ended`, `agenda-changed`, `announcement`).
+    zurücknehmen), Versand höchstens 5 Sekunden ohne Wiederholung in `after()`. Arten aus dem Zeitplan
+    (`agenda-started`, `agenda-ended`, `agenda-changed`, `announcement`) und seit v0.19.0 aus dem Abstimmungstool
+    (`vote-opened`, `vote-closed` nur mit Summen je Option, `quorum`).
   * `askAi`, `aiSettings`, `aiConfigured` - KI-Aufrufe über die OpenAI Responses API (`store: false`, Antwort als
     JSON nach festem Schema, keine Weiterleitungen, Fehler ins Log nur mit Statuscode und Fehlerkennung).
     Eingerichtet über `OPENAI_API_KEY`, optional `OPENAI_MODEL` (Voreinstellung `gpt-6-luna`),
