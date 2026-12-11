@@ -83,7 +83,7 @@ Live-Ticker Phase 5 (ticker `docs/KONZEPT.md` Abschnitt 17): `sendPush`/`encrypt
 `vapidKeys` in `suite-kit`, `pushSupported`/`keyToBytes`/`pushRegistration` in `suite-kit/ui` - aus Abstimmungstool und
 Zeitplan übernommen (der Ticker ist das dritte Tool mit Web Push). Nur hinzugefügt.
 
-- [ ] Ticker (Push bei wichtigen Beiträgen für Leser*innen, Atom-Feed)
+- [x] Ticker (Push bei wichtigen Beiträgen für Leser*innen, Atom-Feed)
 - [ ] Zeitplan und Abstimmungstool: bei Gelegenheit `app/lib/push.ts` und `app/ui/push-client.ts` durch suite-kit
   ersetzen (gleicher Code, Tabellen bleiben im Tool); rsvp-app nutzt das Paket `web-push` und kann bleiben
 
