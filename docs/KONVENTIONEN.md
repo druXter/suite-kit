@@ -107,6 +107,7 @@ gälte eine Nachricht der einen Anbindung auch in der anderen). Das später ange
 | rsvp-app ↔ Schichten | `SHIFTS_SECRET` | `RSVP_SHIFTS_SECRET` |
 | rsvp-app ↔ Wichteln | `WICHTELN_SECRET` | `RSVP_WICHTELN_SECRET` |
 | Zeitplan ↔ Schichten | `SHIFTS_SECRET` | `TIMELINE_SHIFTS_SECRET` |
+| rsvp-app ↔ Ticker | `TICKER_SECRET` | `RSVP_TICKER_SECRET` |
 | Zeitplan ↔ Ticker | `TICKER_SECRET` | `TIMELINE_TICKER_SECRET` |
 | Abstimmungstool ↔ Ticker | `TICKER_SECRET` | `ABSTIMMUNGSTOOL_TICKER_SECRET` |
 | rsvp-app ↔ Abstimmungstool | `POLL_VERIFICATION_SECRET` | `RSVP_VERIFICATION_SECRET` (ältere Benennung, bleibt) |

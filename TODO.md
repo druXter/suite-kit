@@ -77,6 +77,16 @@ Datenschutzerklärung, Laufzeiten, Oberfläche), Befunde in docs/KONVENTIONEN.md
 - [x] Abstimmungstool, Seating, Zeitplan, Schichten, Termine, Inventur, Startseite, Haushaltsbuch - über v0.17.0
   erledigt (siehe unten)
 
+## v0.20.0: rsvp-app als Quelle des Tickers (11.12.2026)
+
+Live-Ticker Phase 4 (ticker `docs/KONZEPT.md` Abschnitt 16): Art `presence` im Vertrag `ticker-event`, Quelle `rsvp`
+(ein Wechsel bei „Kommen und Gehen“: gekommen, gegangen, jetzt da, `undo`, Namen nur mit Freigabe). Nur hinzugefügt.
+
+- [ ] Ticker (Quelle rsvp-app, Sammelbeitrag je 5 Minuten, „Namen zeigen“ je Quelle, Anlegen aus rsvp-app)
+- [ ] rsvp-app (Typ `ticker` in den verknüpften Tools, meldet Kommen und Gehen, „Namen an den Ticker“, „Im Ticker
+  anlegen“, Knopf „Live-Ticker“ in der Gästeansicht)
+- [ ] Zeitplan, Abstimmungstool: bei Gelegenheit auf v0.20.0 (für sie ändert sich nichts)
+
 ## v0.19.0: Abstimmungstool als Quelle des Tickers (11.12.2026)
 
 Live-Ticker Phase 3 (ticker `docs/KONZEPT.md` Abschnitt 15): Arten `vote-opened`, `vote-closed` (nur Summen je Option,

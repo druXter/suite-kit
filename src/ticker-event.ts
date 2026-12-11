@@ -1,6 +1,6 @@
 // src/ticker-event.ts - Ereignisse anderer Tools für den Live-Ticker (Idee N16, ticker/docs/KONZEPT.md Abschnitt 6).
 //
-// Eine Quelle (Zeitplan, Abstimmungstool, später rsvp-app) meldet nach einer eigenen Aktion, was passiert ist -
+// Eine Quelle (Zeitplan, Abstimmungstool, rsvp-app) meldet nach einer eigenen Aktion, was passiert ist -
 // nie einen fertigen Text. Den Satz formuliert der Ticker. Nachricht im Format von `signLinkMessage`, signiert mit dem
 // Secret des Tool-Paars (Zeitplan `TICKER_SECRET` / Ticker `TIMELINE_TICKER_SECRET` usw.), per POST an
 // `<Ticker>/api/sources/event` (Body: die Nachricht als Text):
@@ -49,6 +49,9 @@ export const VOTE_OUTCOMES = ['adopted', 'rejected', 'no-quorum', 'undetermined'
 export type VoteOutcome = (typeof VOTE_OUTCOMES)[number]
 /** Höchstens so viele Optionen hat eine Abstimmung im Ticker (Ja/Nein/Enthaltung oder eine Wahl). */
 export const TICKER_OPTIONS_MAX = 25
+/** Namen je Liste in einem `presence` (eine Antwort mit ihren Begleitungen, „alle einlassen“) und Länge je Name. */
+export const TICKER_NAMES_MAX = 50
+export const TICKER_NAME_MAX = 100
 
 /** Daten je Art. Nur Titel und kurze Texte sind frei, beide einzeilig und begrenzt. */
 export type TickerEventData = {
@@ -70,20 +73,27 @@ export type TickerEventData = {
   'vote-closed': { title: string; options: { label: string; votes: number }[]; voters: number; rule: string | null; outcome: VoteOutcome | null }
   /** Abstimmungstool: Die Beschlussfähigkeit hat gewechselt (anwesend, nötig). */
   quorum: { present: number; required: number; met: boolean }
+  /**
+   * rsvp-app: ein Wechsel bei einem Termin mit „Kommen und Gehen“ - wie viele Personen kamen bzw. gingen und wie viele
+   * jetzt da sind. `undo`: Der Wechsel wird zurückgenommen (falsch gescannt), `arrived`/`left` zählen dann, was wegfällt.
+   * `names` nur, wenn der Termin „Namen an den Ticker“ freigibt (je Liste höchstens so viele wie gezählt), sonst null.
+   * Zusammenfassen zu einem Beitrag je Zeitfenster ist Sache des Tickers.
+   */
+  presence: { present: number; arrived: number; left: number; undo: boolean; names: { arrived: string[]; left: string[] } | null }
   /** Das Ereignis mit derselben `ref` zurücknehmen. */
   retract: Record<string, never>
 }
 
 export type TickerEventKind = keyof TickerEventData
 export const TICKER_EVENT_KINDS: readonly TickerEventKind[] = [
-  'agenda-started', 'agenda-ended', 'agenda-changed', 'announcement', 'vote-opened', 'vote-closed', 'quorum', 'retract'
+  'agenda-started', 'agenda-ended', 'agenda-changed', 'announcement', 'vote-opened', 'vote-closed', 'quorum', 'presence', 'retract'
 ]
 
 /** Welche Quelle welche Arten melden darf (`retract` jede). */
 export const TICKER_SOURCE_KINDS: Record<TickerSourceType, readonly TickerEventKind[]> = {
   timeline: ['agenda-started', 'agenda-ended', 'agenda-changed', 'announcement', 'retract'],
   assembly: ['vote-opened', 'vote-closed', 'quorum', 'retract'],
-  rsvp: ['retract']
+  rsvp: ['presence', 'retract']
 }
 
 export type TickerEvent = {
@@ -134,6 +144,18 @@ function count(value: unknown, max = COUNT_MAX): number | null {
 function optionalLine(value: unknown, max: number): string | null | undefined {
   if (value === null || value === undefined || value === '') return null
   return line(value, max) ?? undefined
+}
+
+/** Namensliste: einzeilig, nicht leer, höchstens `max` Einträge - sonst null. */
+function names(value: unknown, max: number): string[] | null {
+  if (!Array.isArray(value) || value.length > Math.min(max, TICKER_NAMES_MAX)) return null
+  const list: string[] = []
+  for (const raw of value) {
+    const name = line(raw, TICKER_NAME_MAX)
+    if (!name) return null
+    list.push(name)
+  }
+  return list
 }
 
 /** Daten einer Art prüfen und auf die bekannten Felder bringen (Zusätzliches fällt weg). null = passt nicht. */
@@ -191,6 +213,21 @@ export function readTickerEventData<K extends TickerEventKind>(kind: K, value: u
       const required = count(data.required)
       if (present === null || required === null || required === 0 || typeof data.met !== 'boolean') return null
       return { present, required, met: data.met } as TickerEventData[K]
+    }
+    case 'presence': {
+      const present = count(data.present)
+      const arrived = count(data.arrived)
+      const left = count(data.left)
+      if (present === null || arrived === null || left === null || typeof data.undo !== 'boolean') return null
+      let list: { arrived: string[]; left: string[] } | null = null
+      if (data.names !== null && data.names !== undefined) {
+        const raw = record(data.names)
+        const arrivedNames = raw ? names(raw.arrived, arrived) : null
+        const leftNames = raw ? names(raw.left, left) : null
+        if (!arrivedNames || !leftNames) return null
+        list = { arrived: arrivedNames, left: leftNames }
+      }
+      return { present, arrived, left, undo: data.undo, names: list } as TickerEventData[K]
     }
     case 'retract':
       return {} as TickerEventData[K]

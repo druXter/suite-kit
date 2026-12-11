@@ -64,6 +64,37 @@ test('Ticker-Ereignis: Daten des Abstimmungstools prüfen (nur Summen, Zusätzli
   assert.deepEqual(readTickerEventData('quorum', { present: 0, required: 2, met: false, at: 'x' }), { present: 0, required: 2, met: false })
 })
 
+const rsvp = { ...base, source: { type: 'rsvp' as const, id: 'cmrsvpevent1' }, ref: 'presence:1765389570000' }
+
+test('Ticker-Ereignis: Kommen und Gehen aus rsvp-app', () => {
+  const events: TickerEvent[] = [
+    { ...rsvp, kind: 'presence', data: { present: 31, arrived: 2, left: 0, undo: false, names: null } },
+    { ...rsvp, kind: 'presence', data: { present: 30, arrived: 0, left: 1, undo: false, names: { arrived: [], left: ['Carl'] } } },
+    { ...rsvp, kind: 'presence', data: { present: 29, arrived: 1, left: 0, undo: true, names: { arrived: ['Anna'], left: [] } } }
+  ]
+  for (const event of events) {
+    assert.deepEqual(verifyTickerEvent(signTickerEvent(event, TICKER, SECRET, { now: NOW }), expect), { ok: true, event }, event.kind)
+  }
+  // rsvp-app meldet keine Abstimmungen, Zeitplan und Abstimmungstool kein Kommen und Gehen
+  assert.deepEqual(verifyTickerEvent(signTickerEvent({ ...rsvp, kind: 'quorum', data: { present: 1, required: 2, met: false } }, TICKER, SECRET, { now: NOW }), expect), { ok: false, reason: 'kind' })
+  assert.deepEqual(verifyTickerEvent(signTickerEvent({ ...assembly, kind: 'presence', data: { present: 1, arrived: 1, left: 0, undo: false, names: null } }, TICKER, SECRET, { now: NOW }), expect), { ok: false, reason: 'kind' })
+})
+
+test('Ticker-Ereignis: Daten von Kommen und Gehen prüfen (Namen höchstens so viele wie gezählt)', () => {
+  const ok = { present: 3, arrived: 2, left: 1, undo: false }
+  assert.deepEqual(readTickerEventData('presence', { ...ok, names: { arrived: [' Anna\n', 'Ben'], left: ['Carl'], extra: 1 }, at: 'x' }),
+    { ...ok, names: { arrived: ['Anna', 'Ben'], left: ['Carl'] } })
+  assert.deepEqual(readTickerEventData('presence', ok), { ...ok, names: null })
+  assert.equal(readTickerEventData('presence', { ...ok, names: { arrived: ['A', 'B', 'C'], left: [] } }), null)
+  assert.equal(readTickerEventData('presence', { ...ok, names: { arrived: ['A'] } }), null)
+  assert.equal(readTickerEventData('presence', { ...ok, names: { arrived: [''], left: [] } }), null)
+  assert.equal(readTickerEventData('presence', { ...ok, names: { arrived: ['x'.repeat(101)], left: [] } }), null)
+  assert.equal(readTickerEventData('presence', { ...ok, arrived: 60, names: { arrived: Array(51).fill('A'), left: [] } }), null)
+  assert.equal(readTickerEventData('presence', { ...ok, undo: 'nein' }), null)
+  assert.equal(readTickerEventData('presence', { ...ok, present: -1 }), null)
+  assert.equal(readTickerEventData('presence', { ...ok, left: 1.5 }), null)
+})
+
 test('Ticker-Ereignis: feste Prüfnachricht (Format darf nicht auseinanderlaufen)', () => {
   assert.equal(signTickerEvent(started, TICKER, SECRET, { now: NOW }),
     'eyJ0eXAiOiJ0aWNrZXItZXZlbnQiLCJhdWQiOiJodHRwczovL3RpY2tlci5leGFtcGxlLmRlIiwidGlja2VySWQiOiJjbXRpY2tlcjEyMzQiLCJzb3VyY2UiOnsidHlwZSI6InRpbWVsaW5lIiwiaWQiOiJjbWV2ZW50MTIzNDUifSwicmVmIjoiaXRlbTpjbWl0ZW0xMjM0NTY6c3RhcnRlZCIsImF0IjoiMjAyNi0xMi0xMFQxNzo1OTozMC4wMDBaIiwia2luZCI6ImFnZW5kYS1zdGFydGVkIiwiZGF0YSI6eyJ0aXRsZSI6IlRPUCA0OiBIYXVzaGFsdCAyMDI3In0sImlhdCI6MTc5NjkyNTYwMCwiZXhwIjoxNzk2OTI1NzIwfQ.HmS0anmBNcd24Q1ja7oOzjP6vYtzofCcmpbLjON-k7E')
