@@ -298,6 +298,11 @@ Was jedes Tool braucht und überall gleich funktionieren muss, kommt aus suite-k
     (`agenda-started`, `agenda-ended`, `agenda-changed`, `announcement`) und seit v0.19.0 aus dem Abstimmungstool
     (`vote-opened`, `vote-closed` nur mit Summen je Option, `quorum`), seit v0.20.0 aus rsvp-app (`presence`: ein
     Wechsel bei „Kommen und Gehen“ mit Zahlen, Namen nur mit Freigabe am Termin).
+  * `sendPush`, `encryptPushPayload`, `vapidAuthorization`, `vapidKeys` (seit v0.21.0) - Web Push ohne Zusatzpaket:
+    VAPID-JWT (RFC 8292) und Verschlüsselung `aes128gcm` (RFC 8291), bis zu zehn Zustellungen gleichzeitig, je 5 s,
+    erloschene Abos (404/410) an `onGone`. Ohne Datenbank: Abos speichert jedes Tool selbst, vorher mit
+    `validPushSubscription` (suite-kit/web) prüfen. Konfiguration `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
+    `VAPID_SUBJECT`. Gegenstück im Browser: `pushSupported`, `keyToBytes`, `pushRegistration` aus `suite-kit/ui`.
   * `askAi`, `aiSettings`, `aiConfigured` - KI-Aufrufe über die OpenAI Responses API (`store: false`, Antwort als
     JSON nach festem Schema, keine Weiterleitungen, Fehler ins Log nur mit Statuscode und Fehlerkennung).
     Eingerichtet über `OPENAI_API_KEY`, optional `OPENAI_MODEL` (Voreinstellung `gpt-6-luna`),

@@ -77,6 +77,16 @@ Datenschutzerklärung, Laufzeiten, Oberfläche), Befunde in docs/KONVENTIONEN.md
 - [x] Abstimmungstool, Seating, Zeitplan, Schichten, Termine, Inventur, Startseite, Haushaltsbuch - über v0.17.0
   erledigt (siehe unten)
 
+## v0.21.0: Web Push und Feed für den Ticker (11.12.2026)
+
+Live-Ticker Phase 5 (ticker `docs/KONZEPT.md` Abschnitt 17): `sendPush`/`encryptPushPayload`/`vapidAuthorization`/
+`vapidKeys` in `suite-kit`, `pushSupported`/`keyToBytes`/`pushRegistration` in `suite-kit/ui` - aus Abstimmungstool und
+Zeitplan übernommen (der Ticker ist das dritte Tool mit Web Push). Nur hinzugefügt.
+
+- [ ] Ticker (Push bei wichtigen Beiträgen für Leser*innen, Atom-Feed)
+- [ ] Zeitplan und Abstimmungstool: bei Gelegenheit `app/lib/push.ts` und `app/ui/push-client.ts` durch suite-kit
+  ersetzen (gleicher Code, Tabellen bleiben im Tool); rsvp-app nutzt das Paket `web-push` und kann bleiben
+
 ## v0.20.0: rsvp-app als Quelle des Tickers (11.12.2026)
 
 Live-Ticker Phase 4 (ticker `docs/KONZEPT.md` Abschnitt 16): Art `presence` im Vertrag `ticker-event`, Quelle `rsvp`
