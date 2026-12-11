@@ -82,8 +82,8 @@ Datenschutzerklärung, Laufzeiten, Oberfläche), Befunde in docs/KONVENTIONEN.md
 Live-Ticker Phase 4 (ticker `docs/KONZEPT.md` Abschnitt 16): Art `presence` im Vertrag `ticker-event`, Quelle `rsvp`
 (ein Wechsel bei „Kommen und Gehen“: gekommen, gegangen, jetzt da, `undo`, Namen nur mit Freigabe). Nur hinzugefügt.
 
-- [ ] Ticker (Quelle rsvp-app, Sammelbeitrag je 5 Minuten, „Namen zeigen“ je Quelle, Anlegen aus rsvp-app)
-- [ ] rsvp-app (Typ `ticker` in den verknüpften Tools, meldet Kommen und Gehen, „Namen an den Ticker“, „Im Ticker
+- [x] Ticker (Quelle rsvp-app, Sammelbeitrag je 5 Minuten, „Namen zeigen“ je Quelle, Anlegen aus rsvp-app)
+- [x] rsvp-app (Typ `ticker` in den verknüpften Tools, meldet Kommen und Gehen, „Namen an den Ticker“, „Im Ticker
   anlegen“, Knopf „Live-Ticker“ in der Gästeansicht)
 - [ ] Zeitplan, Abstimmungstool: bei Gelegenheit auf v0.20.0 (für sie ändert sich nichts)
 
