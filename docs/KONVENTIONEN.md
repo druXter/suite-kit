@@ -116,6 +116,11 @@ Partner-Adressen heißen nach dem Partner: `RSVP_APP_BASE_URL`, `SEATING_BASE_UR
 `SHIFTS_BASE_URL`, `WICHTELN_BASE_URL`, `ABSTIMMUNGSTOOL_BASE_URL`, `TICKER_BASE_URL`. Ausnahme: Das Abstimmungstool nennt Zeitplan `ZEITPLAN_BASE_URL`
 (bleibt, Umbenennen bräche bestehende Installationen).
 
+Ohne eigenes Secret: die **Übersicht für Teilnehmende** (ab v0.22.0, „Mein Konto“ in rsvp-app fragt Tools mit Zustimmung
+der Person) - signiert mit dem Schlüssel des Anbieters, geprüft über dessen Discovery, nur mit `participants: true` in
+`SUITE_IDPS` ([PROTOCOL.md](PROTOCOL.md#übersicht-für-teilnehmende-ab-v0220)). Weitere Nachrichten eines Paars (etwa
+`wichtel-open` für „🎁 Zum Wichteln“) nutzen dessen Secret mit eigenem `typ`.
+
 ## Sicherheit
 
 Jede dieser Regeln steht in mindestens einem Tool schon im Code samt Test; Begründungen im README von rsvp-app

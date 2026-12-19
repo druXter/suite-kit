@@ -94,8 +94,8 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [Q11](#q11-barrierefreiheit-in-den-tests) | Barrierefreiheit automatisch in den E2E-Tests prüfen | alle Tools | S je Tool | umgesetzt |
 | [Q12](#q12-chat-anbindung-für-reihen) | Chat-Anbindung für Reihen (Discord, Signal) | rsvp-app (+ mittwoch-bot) | M | offen |
 | [Q13](#q13-was-steht-an) | Übersicht „Was steht an?“ über alle Tools | startseite (+ alle Tools) | M–L | offen |
-| [Q14](#q14-ein-konto-für-gäste-in-allen-tools) | Ein Konto für Gäste in allen Tools: „Mein Konto“ aus rsvp-app auch in Wichteln und Gruppenkassen | rsvp-app, wichteln, haushaltsbuch | M–L | in Arbeit |
-| [Q15](#q15-mein-konto-als-übersicht-für-gäste) | „Mein Konto“ als Übersicht für Gäste (Termine mit allen verknüpften Tools, Gruppenkassen mit Stand) | rsvp-app (+ suite-kit, haushaltsbuch) | M | in Arbeit |
+| [Q14](#q14-ein-konto-für-gäste-in-allen-tools) | Ein Konto für Gäste in allen Tools: „Mein Konto“ aus rsvp-app auch in Wichteln und Gruppenkassen | rsvp-app, wichteln, haushaltsbuch | M–L | umgesetzt |
+| [Q15](#q15-mein-konto-als-übersicht-für-gäste) | „Mein Konto“ als Übersicht für Gäste (Termine mit allen verknüpften Tools, Gruppenkassen mit Stand) | rsvp-app (+ suite-kit, haushaltsbuch) | M | umgesetzt |
 
 ### Wo die Ideen ansetzen
 
@@ -1429,7 +1429,9 @@ nur eine Lesesicht, die ohne die anderen Tools einfach leer bleibt.
 
 ### Q14: Ein Konto für Gäste in allen Tools
 
-*Aufgenommen 2026-12-19* auf Wunsch des Nutzers. **Bewertung: angenommen.** Anlass: Biernachten (RSVP und Wichteln)
+*Aufgenommen 2026-12-19* auf Wunsch des Nutzers. **Bewertung: angenommen, umgesetzt am 2026-12-19** (Wichteln:
+Sprung `wichtel-open`; Haushaltsbuch: Beitreten mit „Mein Konto“, KONZEPT.md Abschnitt 15 dort; rsvp-app gibt das
+Haushaltsbuch in `SUITE_PARTICIPANT_APPS` frei). Anlass: Biernachten (RSVP und Wichteln)
 und Silvester (Quiz und Gruppenkasse ohne RSVP) mit großteils denselben Freund\*innen - jedes Tool hat einen eigenen
 Zugang, nichts ist an einem Ort.
 
@@ -1459,7 +1461,9 @@ genutzt bisher nur im Abstimmungstool.
 
 ### Q15: „Mein Konto“ als Übersicht für Gäste
 
-*Aufgenommen 2026-12-19* auf Wunsch des Nutzers. **Bewertung: angenommen.** Grundlage für eine spätere Android-App mit
+*Aufgenommen 2026-12-19* auf Wunsch des Nutzers. **Bewertung: angenommen, umgesetzt am 2026-12-19** (suite-kit
+v0.22.0; rsvp-app `app/lib/account-tools.ts` und `app/lib/tool-overview.ts`; Haushaltsbuch `/api/suite/overview`).
+Weitere Tools können die Übersicht später anbieten (etwa das Abstimmungstool: offene Abstimmungen). Grundlage für eine spätere Android-App mit
 Gästekonto und Zugriff auf alle genutzten Tools.
 
 **Idee:** „Mein Konto“ in rsvp-app zeigt alles an einem Ort:
