@@ -77,6 +77,23 @@ Für **Teilnehmendenkonten** (Gäste, Abstimmende, ohne jede Verwaltungsrolle - 
 API: `issueParticipantAssertion`, `verifyParticipantAssertion`, `buildAuthorizeRequestUrl(…, { kind: 'participant' })`,
 `parseAuthorizeRequest(url, trustedApps, participantApps)` (liefert `request.kind`).
 
+## Übersicht für Teilnehmende (ab v0.22.0)
+
+Der Anbieter der Teilnehmendenkonten zeigt unter „Mein Konto“, was andere Tools für die Person gerade haben (Idee Q15,
+etwa der Stand in einer Gruppenkasse). Dafür fragt er jedes Tool, dem die Person zugestimmt hat:
+
+* `POST <Tool>/api/suite/overview`, Body: Anfrage mit Header `{"alg":"EdDSA","typ":"suite-overview-request+v1","kid":"…"}`,
+  Payload `iss`, `aud`, `sub` (die paarweise Kennung genau dieses Tools), `nonce: "overview"`, `iat`, `exp` (höchstens
+  60 Sekunden) - **kein Name, keine E-Mail**. Signiert mit dem Schlüssel des Anbieters; das Tool prüft mit den
+  Schlüsseln aus dessen Discovery (kein eigenes Secret je Paar) und nimmt sie nur von Anbietern mit `participants: true`.
+* Antwort: JSON `{ "version": 1, "items": [{ "title", "url", "detail"?, "badge"?, "tone"? }] }`, höchstens 20 Einträge,
+  `tone` `positive`, `negative` oder `neutral`. Nur Titel, kurze Angaben und Links **ins Tool** (der Anbieter verwirft
+  Links auf andere Origins). Kennt das Tool die Kennung nicht: leere Liste, kein Fehler.
+* Nur lesen. Die Anfrage ändert nichts, deshalb der feste `nonce`; sie geht nur von Server zu Server.
+
+API: `issueOverviewRequest`, `verifyOverviewRequest`, `buildOverviewResponse`, `parseOverviewResponse`, `fetchOverview`
+(POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 50 kB, `null` bei jedem Fehler).
+
 ## Discovery
 
 Jeder Anbieter liefert `GET /.well-known/suite-identity`:

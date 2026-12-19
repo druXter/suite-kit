@@ -93,7 +93,9 @@ signierte Tokens für "Abstimmen nur mit bestätigter Zusage" und die Ergebnis-M
 siehe README des Abstimmungstools). Das ist ein eigener Vertrag für einen anderen Zweck - Gäste ohne Konto sind davon
 nicht betroffen. **Teilnehmendenkonten** (ab v0.2.0) nehmen getrennt davon teil: rsvp-app bestätigt sie dem
 Abstimmungstool (Modus „Nur mit Konto“) mit eigenem Bestätigungstyp, paarweiser Kennung und ohne E-Mail, nur nach Zustimmung
-der Person - Details in [docs/PROTOCOL.md](docs/PROTOCOL.md#teilnehmenden-bestätigung-ab-v020).
+der Person - Details in [docs/PROTOCOL.md](docs/PROTOCOL.md#teilnehmenden-bestätigung-ab-v020). Seit v0.22.0 gehen
+sie auch in Gruppenkassen des Haushaltsbuchs (Idee Q14), und „Mein Konto“ in rsvp-app fragt die Tools mit Zustimmung
+nach einer **Übersicht** (signierte Anfrage, nur Titel und Stand, [PROTOCOL.md](docs/PROTOCOL.md#übersicht-für-teilnehmende-ab-v0220)).
 
 Ebenso haben **rsvp-app und Seating** einen eigenen fachlichen Vertrag: Platzwahl über eine Zusage, Abruf der Gästeliste,
 Rückmeldung der Plätze an rsvp-app und ein Webhook bei jeder Änderung einer Zusage. Die Nachrichten sind HMAC-signiert

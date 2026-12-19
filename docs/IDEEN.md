@@ -94,6 +94,8 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [Q11](#q11-barrierefreiheit-in-den-tests) | Barrierefreiheit automatisch in den E2E-Tests prüfen | alle Tools | S je Tool | umgesetzt |
 | [Q12](#q12-chat-anbindung-für-reihen) | Chat-Anbindung für Reihen (Discord, Signal) | rsvp-app (+ mittwoch-bot) | M | offen |
 | [Q13](#q13-was-steht-an) | Übersicht „Was steht an?“ über alle Tools | startseite (+ alle Tools) | M–L | offen |
+| [Q14](#q14-ein-konto-für-gäste-in-allen-tools) | Ein Konto für Gäste in allen Tools: „Mein Konto“ aus rsvp-app auch in Wichteln und Gruppenkassen | rsvp-app, wichteln, haushaltsbuch | M–L | in Arbeit |
+| [Q15](#q15-mein-konto-als-übersicht-für-gäste) | „Mein Konto“ als Übersicht für Gäste (Termine mit allen verknüpften Tools, Gruppenkassen mit Stand) | rsvp-app (+ suite-kit, haushaltsbuch) | M | in Arbeit |
 
 ### Wo die Ideen ansetzen
 
@@ -1424,3 +1426,50 @@ Konten-Verbund, nicht über die Adresse (Leitprinzip „Identität = Anbieter un
 
 **Abgrenzung:** Kein zentrales Dashboard mit Schreibrechten und keine gemeinsame Datenbank (Leitprinzipien 1 und 2);
 nur eine Lesesicht, die ohne die anderen Tools einfach leer bleibt.
+
+### Q14: Ein Konto für Gäste in allen Tools
+
+*Aufgenommen 2026-12-19* auf Wunsch des Nutzers. **Bewertung: angenommen.** Anlass: Biernachten (RSVP und Wichteln)
+und Silvester (Quiz und Gruppenkasse ohne RSVP) mit großteils denselben Freund\*innen - jedes Tool hat einen eigenen
+Zugang, nichts ist an einem Ort.
+
+**Vorab umgesetzt (2026-12-19):** Haushaltsbuch: Konto direkt aus der Einladung in eine Gruppenkasse (Link aus der
+Mail belegt die Adresse) - vorher kamen Freund\*innen ohne Konto nur zur Anmeldung von rsvp-app und dort nicht weiter.
+Wichteln: Am Termin in rsvp-app „Häkchen gilt als Zusage“ (für neue Verknüpfungen an) - wer anhakt, ist direkt dabei,
+ohne zweite Bestätigung in der Mail von Wichteln.
+
+**Idee:** Das Teilnehmendenkonto aus rsvp-app („Mein Konto“, `GuestUser`) wird das Konto der Gäste für die ganze
+Suite. Die Technik gibt es seit v0.2.0 (Teilnehmenden-Bestätigung mit paarweiser Kennung und Zustimmung je Tool),
+genutzt bisher nur im Abstimmungstool.
+
+* **Wichteln:** keine eigene Anmeldung nötig. rsvp-app kennt die Zusage, Wichteln kennt sie über `rsvpId` - ein
+  signierter Sprung „🎁 Zum Wichteln“ (wie „Sitzplatz wählen“ und „Infos für Gäste“) öffnet die eigene Seite dort. Geht
+  auch ohne Konto über den persönlichen Link der Zusage.
+* **Haushaltsbuch (Gruppenkasse):** „Mit Mein Konto aus rsvp-app beitreten“ auf der Einladung. Das Konto entsteht nur
+  zusammen mit einer Einladung (die eingeladene Adresse wird die des Kontos, die Bestätigung trägt keine), als
+  Moderator\*in mit der Teilnehmenden-Kennung; danach meldet man sich darüber an. **Abweichung von PROTOCOL.md** („nie
+  auf ein Verwaltungskonto abbilden“): Das Haushaltsbuch hat keine Gäste-Stufe, Schreiben braucht ein Konto. Deshalb
+  bleibt so ein Konto Moderator\*in (keine eigenen Bücher, keine Rollenänderung), und die Sitzung dauert wie bei
+  Teilnehmenden 24 Stunden.
+* **Startseite:** Seiten nur für Gäste gibt es schon über den Sprung aus rsvp-app (L38). Eine Anmeldung mit dem Konto
+  allein hilft dort nicht (jede\*r kann sich ein „Mein Konto“ anlegen) - erst mit einer Mitgliederliste je Seite.
+* **Abstimmungstool:** schon angebunden (Zugang „mit Konto“).
+* **Eigenständig bleibt jedes Tool:** Alles hängt an `SUITE_IDPS` (`participants: true`), `SUITE_PARTICIPANT_APPS`
+  bzw. den Secrets der Verknüpfungen. Ohne sie ändert sich nichts.
+
+### Q15: „Mein Konto“ als Übersicht für Gäste
+
+*Aufgenommen 2026-12-19* auf Wunsch des Nutzers. **Bewertung: angenommen.** Grundlage für eine spätere Android-App mit
+Gästekonto und Zugriff auf alle genutzten Tools.
+
+**Idee:** „Mein Konto“ in rsvp-app zeigt alles an einem Ort:
+
+* **Termine mit ihren Tools:** Bei jedem kommenden Termin mit Zusage die Knöpfe der verknüpften Tools (Zeitplan,
+  Sitzplatz, Wichteln, Infos, Ticker) - dieselben signierten Sprünge wie auf der Seite des Termins.
+* **Aus anderen Tools:** Ein neuer Vertrag in suite-kit, „Übersicht für Teilnehmende“: rsvp-app fragt jedes Tool, dem
+  die Person zugestimmt hat, mit einer Ed25519-signierten Anfrage (eigener `typ`, `sub` = die paarweise Kennung dieses
+  Tools, kurz gültig, mit dem Schlüssel aus der Discovery geprüft - kein neues Secret). Das Tool antwortet mit einer
+  kurzen Liste (Titel, Link, Stand), etwa „Silvester-Hütte: du bekommst 23,40 €“. Nur lesen, nur Titel und Zahlen,
+  keine Personen. Ohne Antwort bleibt der Abschnitt leer.
+* **Abgrenzung:** keine gemeinsame Datenbank, kein Schreiben über die Übersicht (Leitprinzipien 1 und 2), nur Tools mit
+  Zustimmung der Person. Q13 („Was steht an?“ für die Verwaltung) kann denselben Vertrag später nutzen.
