@@ -5,7 +5,7 @@ Sammlung von Lücken, Feature-Ideen und möglichen neuen Tools, entstanden aus e
 bewertet (anstehend: eine Hochzeit und ein Ball mit Eintritt). Die Begründung steht jeweils am Anfang des Abschnitts.
 
 **Reihenfolge der angenommenen Ideen:** die Quick Wins Q5, Q3, L5 und L10 sind umgesetzt (2026-10-07), für den Ball
-L4 und L1 (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-TICKETS.md`), L2 und L3 für die Hochzeit (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-EINLADUNGEN.md`), am 2026-10-11 deren Nachzügler (Einlass und Alkohol pro Person, Küchenliste pro Tisch, Einladungen für Reihen) und N4 (Wunschliste, `rsvp-app/docs/KONZEPT-WUNSCHLISTE.md`). Am 2026-10-12 umgesetzt: N1 (Dienste/Schichten) als neues Tool „Schichten“ für den Winterball, Konzept in `schichten/docs/KONZEPT.md`, angebunden an rsvp-app und Zeitplan. Am 2026-10-13 kamen für den Zeitplan L15–L25 dazu, alle angenommen, ebenso die bisher zurückgestellten L6, L7, L11 und L12; am selben Tag umgesetzt: L15, L20, L24, danach L22, L18, L21 und L16. Am 2026-10-14 umgesetzt: L11, L19 und L17 im Zeitplan. Am 2026-10-15 umgesetzt: L8 Teil 2, die Vorlage aus L5 und L7 (Sitzungsmodus über alle drei Tools). Am 2026-10-17 nach einer Probesitzung zu L7 nachgezogen: Sitzungsleitung in einem Tab, Ein- und Auschecken ohne Scan und selbst, Tafel mit Ergebnissen. Am 2026-10-22 umgesetzt: L12 (Erinnerungen für Gäste per Push) im Zeitplan; am selben Tag L6 und L23 zurückgestellt, L25 verworfen. Am 2026-10-24 umgesetzt: Q6 (Bot-Schutz als eigener Proof-of-Work, suite-kit v0.8.0) und Q1 für Zeitplan und Schichten (suite-kit v0.9.0). Am 2026-10-25 umgesetzt: N6 (Wichteln) als neues Tool. Am 2026-10-29 umgesetzt: N9 (Inventur) als neues Tool, dazu L28 als offene Idee. Am 2026-10-30 kamen L29–L38, N10–N13 und Q8–Q13 als neue Ideen dazu (Bestandsaufnahme aller neun Tools); am selben Tag auf Wunsch des Nutzers umgesetzt: L29 (rsvp-app), L33 (nur Mehrheiten), Q8, Q10 (suite-kit v0.10.0) und Q11 (suite-kit v0.10.1). Am 2026-10-31 auf Wunsch des Nutzers umgesetzt: L30 und L31 (rsvp-app), danach L35 und L36 (Inventur), L37 (Wichteln) und L38 (Startseite und rsvp-app). Am 2026-11-02 auf Wunsch des Nutzers aufgenommen und umgesetzt: L39 (Bilderkennung per Foto in der Inventur), danach L40 (KI-Zusammenfassung im Abstimmungstool, gemeinsamer KI-Helfer `askAi` in suite-kit v0.11.0); L41–L43 aus derselben Durchsicht („Wo hilft KI in der Suite?“) als offene Ideen aufgenommen. Am 2026-12-10 auf Wunsch des Nutzers aufgenommen und Phasen 1 und 2 umgesetzt: N16 (Live-Ticker) als neues Tool „Ticker“, Konzept in `ticker/docs/KONZEPT.md`, mit dem Zeitplan als erster Quelle (suite-kit v0.18.0); am 2026-12-11 Phase 3 (Abstimmungstool als Quelle, suite-kit v0.19.0) Phase 4 (rsvp-app: Kommen und Gehen, „Im Ticker anlegen“, suite-kit v0.20.0) und Phase 5 (Mitteilungen bei wichtigen Beiträgen mit Web Push aus suite-kit v0.21.0, Atom-Feed, Block der Startseite) - damit ist N16 vollständig umgesetzt; am selben Tag auf Wunsch des Nutzers L44 (Standort-Knopf im Ticker) umgesetzt und L45 (Live-Standort) als offene Idee aufgenommen. Zurückgestellte Ideen werden neu bewertet, sobald ein Anlass sie braucht.
+L4 und L1 (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-TICKETS.md`), L2 und L3 für die Hochzeit (2026-10-10, Konzept in `rsvp-app/docs/KONZEPT-EINLADUNGEN.md`), am 2026-10-11 deren Nachzügler (Einlass und Alkohol pro Person, Küchenliste pro Tisch, Einladungen für Reihen) und N4 (Wunschliste, `rsvp-app/docs/KONZEPT-WUNSCHLISTE.md`). Am 2026-10-12 umgesetzt: N1 (Dienste/Schichten) als neues Tool „Schichten“ für den Winterball, Konzept in `schichten/docs/KONZEPT.md`, angebunden an rsvp-app und Zeitplan. Am 2026-10-13 kamen für den Zeitplan L15–L25 dazu, alle angenommen, ebenso die bisher zurückgestellten L6, L7, L11 und L12; am selben Tag umgesetzt: L15, L20, L24, danach L22, L18, L21 und L16. Am 2026-10-14 umgesetzt: L11, L19 und L17 im Zeitplan. Am 2026-10-15 umgesetzt: L8 Teil 2, die Vorlage aus L5 und L7 (Sitzungsmodus über alle drei Tools). Am 2026-10-17 nach einer Probesitzung zu L7 nachgezogen: Sitzungsleitung in einem Tab, Ein- und Auschecken ohne Scan und selbst, Tafel mit Ergebnissen. Am 2026-10-22 umgesetzt: L12 (Erinnerungen für Gäste per Push) im Zeitplan; am selben Tag L6 und L23 zurückgestellt, L25 verworfen. Am 2026-10-24 umgesetzt: Q6 (Bot-Schutz als eigener Proof-of-Work, suite-kit v0.8.0) und Q1 für Zeitplan und Schichten (suite-kit v0.9.0). Am 2026-10-25 umgesetzt: N6 (Wichteln) als neues Tool. Am 2026-10-29 umgesetzt: N9 (Inventur) als neues Tool, dazu L28 als offene Idee. Am 2026-10-30 kamen L29–L38, N10–N13 und Q8–Q13 als neue Ideen dazu (Bestandsaufnahme aller neun Tools); am selben Tag auf Wunsch des Nutzers umgesetzt: L29 (rsvp-app), L33 (nur Mehrheiten), Q8, Q10 (suite-kit v0.10.0) und Q11 (suite-kit v0.10.1). Am 2026-10-31 auf Wunsch des Nutzers umgesetzt: L30 und L31 (rsvp-app), danach L35 und L36 (Inventur), L37 (Wichteln) und L38 (Startseite und rsvp-app). Am 2026-11-02 auf Wunsch des Nutzers aufgenommen und umgesetzt: L39 (Bilderkennung per Foto in der Inventur), danach L40 (KI-Zusammenfassung im Abstimmungstool, gemeinsamer KI-Helfer `askAi` in suite-kit v0.11.0); L41–L43 aus derselben Durchsicht („Wo hilft KI in der Suite?“) als offene Ideen aufgenommen. Am 2026-12-10 auf Wunsch des Nutzers aufgenommen und Phasen 1 und 2 umgesetzt: N16 (Live-Ticker) als neues Tool „Ticker“, Konzept in `ticker/docs/KONZEPT.md`, mit dem Zeitplan als erster Quelle (suite-kit v0.18.0); am 2026-12-11 Phase 3 (Abstimmungstool als Quelle, suite-kit v0.19.0) Phase 4 (rsvp-app: Kommen und Gehen, „Im Ticker anlegen“, suite-kit v0.20.0) und Phase 5 (Mitteilungen bei wichtigen Beiträgen mit Web Push aus suite-kit v0.21.0, Atom-Feed, Block der Startseite) - damit ist N16 vollständig umgesetzt; am selben Tag auf Wunsch des Nutzers L44 (Standort-Knopf im Ticker) umgesetzt und L45 (Live-Standort) als offene Idee aufgenommen. Am 2026-12-22 auf Wunsch des Nutzers aus der Frage, wo Gästekonten (Q14) noch helfen, aufgenommen: L47–L49 als offene Ideen, L50 zurückgestellt. Zurückgestellte Ideen werden neu bewertet, sobald ein Anlass sie braucht.
 
 **Status:** `offen` (noch nicht bewertet) · `angenommen` · `in Arbeit` · `umgesetzt` · `zurückgestellt` · `verworfen`
 (verworfene Ideen bleiben mit Begründung stehen, damit sie nicht wieder auftauchen).
@@ -65,6 +65,10 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [L44](#l44-standort-knopf-im-ticker) | Knopf „📍 Standort“ in der Eingabe des Tickers (Ortsname über OpenStreetMap) | ticker | S | umgesetzt |
 | [L45](#l45-live-standort-im-ticker) | Live-Standort im Ticker (Kasten mit letzter Position, z.B. per OwnTracks) | ticker | M | offen |
 | [L46](#l46-mehrere-kalender-in-termine) | Mehrere Kalenderverbindungen in Termine, auch SOGo (Uni) und andere CalDAV-Server | termine | M | umgesetzt |
+| [L47](#l47-ticker-nur-für-gäste-mit-zusage) | Ticker nur für Gäste mit Zusage (Sprung aus rsvp-app, z.B. interne Ticker) | ticker, rsvp-app | S–M | offen |
+| [L48](#l48-mein-konto-in-schichten) | „Mein Konto“ in Schichten: „Meine Schichten“ in der Übersicht, Eintragen ohne Mail-Bestätigung | schichten, rsvp-app | M | offen |
+| [L49](#l49-startseite-für-bestimmte-konten) | Startseite für bestimmte Konten freigeben, unabhängig von einer Zusage | startseite (+ rsvp-app) | M | offen |
+| [L50](#l50-interne-buchungen-in-termine) | Interne Buchungen in Termine nur für bestimmte Konten | termine (+ rsvp-app) | M | zurückgestellt |
 | [N1](#n1-dienste--schichten) | Neues Tool: Dienste/Schichten | neu (schichten) | L | umgesetzt |
 | [N2](#n2-wertung--scoreboard) | Neues Tool: Wertung/Scoreboard (Quiz, Turniere) | neu | L | zurückgestellt |
 | [N3](#n3-kasse--abrechnung) | Neues Tool: Kasse/Abrechnung (Kostenteilung) | neu | M–L | verworfen |
@@ -1001,6 +1005,60 @@ Buchungsseite kommen aus beliebigen Verbindungen, z.B. Termine in die Nextcloud,
 SOGo hat keine App-Passwörter; der Nutzer hat entschieden, dass dann das normale Passwort verschlüsselt gespeichert
 wird. Am selben Tag: Termine und Startseite nehmen Anmeldungen von rsvp-app an (`autoProvision: false`, Verknüpfen
 unter „Mein Konto“).
+
+### L47: Ticker nur für Gäste mit Zusage
+
+*Aufgenommen 2026-12-22 auf Wunsch des Nutzers* (Frage „Ticker: auch Nutzerkonten, etwa für interne Ticker?“).
+**Stand: offen.**
+
+**Idee:** Neben „öffentlich“, „mit Zugangscode“ und „nur das Team“ ein vierter Zugang **„Gäste mit Zusage“**: Der
+Ticker hängt an einem Termin in rsvp-app, wer zugesagt hat, kommt über einen signierten Sprung „📰 Zum Ticker“ (wie
+„Infos für Gäste“ der Startseite, L38) hinein - auf der Seite des Termins und in „Mein Konto“. Eigene Konten für
+Lesende braucht der Ticker dafür nicht; der Sprung setzt ein Cookie für diesen Ticker.
+
+**Abgrenzung:** Eine bloße Anmeldung mit „Mein Konto“ reicht nicht (jede\*r kann sich eines anlegen) - es zählt die
+Zusage. Interne Ticker für ein festes Team gibt es schon („nur das Team“). Die AStA-Instanz (ticker-asta) bleibt ohne
+„Mein Konto“.
+
+### L48: „Mein Konto“ in Schichten
+
+*Aufgenommen 2026-12-22 auf Wunsch des Nutzers.* **Stand: offen.**
+
+**Ausgangslage:** Helfer\*innen kommen heute nur über den Link der Schichtplanung (Name, E-Mail, Bestätigung per
+Mail) und verwalten ihre Schichten über einen persönlichen Link aus der Mail.
+
+**Idee:** „Mit Mein Konto eintragen“ wie bei Wichteln und Gruppenkassen (Q14): Teilnehmenden-Bestätigung aus rsvp-app
+statt Mail-Bestätigung, die Schichten hängen an der paarweisen Kennung. Dazu die Übersicht aus Q15: „Meine Schichten“
+mit Zeit und Ort in „Mein Konto“ (`/api/suite/overview` in Schichten). Ohne Konto bleibt alles wie heute.
+
+**Offene Frage:** Die E-Mail-Adresse brauchen Schichten für Erinnerungen und Änderungen - die Bestätigung trägt keine.
+Entweder bleibt sie ein Pflichtfeld beim ersten Eintragen, oder Schichten erinnert über „Mein Konto“ (bräuchte Push
+oder Mail über rsvp-app).
+
+### L49: Startseite für bestimmte Konten
+
+*Aufgenommen 2026-12-22 auf Wunsch des Nutzers* (Beispiel: eine Infoseite für Silvester ohne Termin in rsvp-app).
+**Stand: offen.**
+
+**Ausgangslage:** Seiten nur für Gäste gibt es über den Sprung aus rsvp-app (L38, braucht eine Zusage) oder mit
+Zugangscode - der reicht für eine Silvesterseite schon heute.
+
+**Idee:** Eine Seite für eine **Liste von E-Mail-Adressen** freigeben, wie die Einladungen einer Gruppenkasse im
+Haushaltsbuch: Die Startseite verschickt einen Einladungslink, der die Adresse belegt; wer ihn mit „Mein Konto“ öffnet,
+wird mit der paarweisen Kennung auf die Liste gesetzt und kommt danach mit „Mein Konto“ wieder hinein. Die Seite
+erscheint in der Übersicht (Q15).
+
+**Abgrenzung:** Eine Anmeldung mit „Mein Konto“ allein öffnet keine Seite (siehe Q14) - erst der Eintrag auf der
+Liste. Lohnt sich erst, wenn ein Zugangscode nicht reicht (z.B. Seite mit Adresse oder Telefonnummern).
+
+### L50: Interne Buchungen in Termine
+
+*Aufgenommen 2026-12-22 auf Wunsch des Nutzers.* **Bewertung: zurückgestellt** - kein Anlass und kein Szenario in
+Sicht.
+
+**Idee:** Buchungsseiten in Termine, die nur bestimmte Konten sehen und buchen dürfen (etwa interne Sprechstunden
+oder Raumbuchungen für ein Team), angemeldet mit „Mein Konto“ aus rsvp-app und einer Liste freigegebener Adressen wie
+in L49. Neu bewerten, sobald es einen konkreten Fall gibt.
 
 ## Mögliche neue Tools
 
