@@ -89,7 +89,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (Android) + rsvp-app | L | offen |
 | [N18](#n18-android-app-für-den-live-ticker) | Android-App für den Live-Ticker (Mitlesen, Mitteilungen, Widget; später Redaktion) | neu (Android) + ticker | M | offen |
 | [N19](#n19-android-app-für-die-inventur) | Android-App für die Inventur (Scanner, offline erfassen) | neu (Android) + inventur | L | offen |
-| [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phase 0 fertig) |
+| [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 und 1 fertig) |
 | [Q1](#q1-einmal-anlegen-überall-verknüpfen) | Einmal anlegen, überall verknüpfen | rsvp-app, zeitplan, schichten (seating später) | M je Paar | umgesetzt (ohne Seating) |
 | [Q2](#q2-mehrsprachigkeit) | Mehrsprachigkeit (mindestens Deutsch/Englisch) | alle Tools | L | zurückgestellt |
 | [Q3](#q3-fotos-der-gäste-über-immich) | Fotos der Gäste über Immich statt eigener App | rsvp-app / zeitplan | S | umgesetzt |
@@ -107,7 +107,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [Q15](#q15-mein-konto-als-übersicht-für-gäste) | „Mein Konto“ als Übersicht für Gäste (Termine mit allen verknüpften Tools, Gruppenkassen mit Stand) | rsvp-app (+ suite-kit, haushaltsbuch) | M | umgesetzt |
 | [Q16](#q16-anmeldung-für-apps) | Anmeldung für eigene Apps mit Verwaltungskonto (Token statt Cookie) | suite-kit, alle Tools | M | offen |
 | [Q17](#q17-meine-links-zuschicken) | „Meine Links zuschicken“: alle eigenen Links eines Tools per Mail | rsvp-app, Wichteln, Schichten, Termine, Seating | S–M | umgesetzt (2026-12-24) |
-| [Q18](#q18-anmelden-mit-code-per-mail) | Anmelden mit Code per Mail statt Passwort (Gästekonten) | rsvp-app, suite-kit | M | offen |
+| [Q18](#q18-anmelden-mit-code-per-mail) | Anmelden mit Code per Mail statt Passwort (Gästekonten) | konto, suite-kit | M | umgesetzt (in Konto) |
 | [Q19](#q19-kalender-abo) | Kalender-Abo für eigene Termine und Schichten | rsvp-app, schichten | S–M | offen |
 
 ### Wo die Ideen ansetzen
@@ -1348,7 +1348,8 @@ abgleichen. Hier ist eine native App der PWA am deutlichsten überlegen.
 ### N20: Konto
 
 *Aufgenommen 2026-12-24* nach der Frage des Nutzers, ob die Konten zu sehr an rsvp-app hängen. **Stand: entschieden
-(2026-12-24), Phase 0 umgesetzt**, Konzept in [KONZEPT-KONTO.md](KONZEPT-KONTO.md).
+(2026-12-24), Phasen 0 und 1 umgesetzt** (das Tool selbst, Port 3019), Konzept in `konto/docs/KONZEPT.md`. Als Nächstes
+Phase 2: rsvp-app, Haushaltsbuch und Abstimmungstool nehmen Konto an, die Gästekonten ziehen um.
 
 **Problem:** Teilnehmendenkonten gibt es nur in rsvp-app, und die meisten Tools leiten ihre Anmeldung dorthin.
 
@@ -1633,7 +1634,8 @@ alten ungültig machen; ihn stellt weiterhin die Verwaltung der Abstimmung aus.
 
 ### Q18: Anmelden mit Code per Mail
 
-*Aufgenommen 2026-12-24.* **Stand: offen.**
+*Aufgenommen 2026-12-24.* **Stand: umgesetzt am 2026-12-24** im neuen Tool Konto (N20), Baustein in suite-kit v0.23.0.
+Für Gästekonten in rsvp-app wirkt es mit dem Umzug (N20, Phase 2).
 
 **Problem:** „Mein Konto“ verlangt ein eigenes Passwort und eine Bestätigung per Mail, bevor es etwas nützt.
 

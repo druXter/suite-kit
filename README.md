@@ -19,15 +19,15 @@ Datenschutz, Tests, Doku), steht in [docs/KONVENTIONEN.md](docs/KONVENTIONEN.md)
 | **zeitplan** | Ablauf großer Events mit Live-Prognose: Gästeansicht, Anzeigetafel, Live-Steuerung fürs Handy; an rsvp-app anbindbar | [druXter/zeitplan](https://github.com/druXter/zeitplan) |
 | **schichten** | Dienste und Schichten für Helfer\*innen: Eintragen ohne Konto, Tauschbörse, Erinnerungen, Abhaken vor Ort; an rsvp-app (Helfer-Zusagen) und Zeitplan (Schicht folgt Programmpunkt) anbindbar | [druXter/schichten](https://github.com/druXter/schichten) (privat) |
 | **wichteln** | Wichteln (Secret Santa): Beitreten ohne Konto, Wunschzettel, Adresse nur für den eigenen Wichtel, Auslosen (Kreis, Paare, frei, Ausschlüsse) oder von Hand; an rsvp-app anbindbar (Zusagen werden eingeladen) | [druXter/wichteln](https://github.com/druXter/wichteln) (privat) |
-| **konto** (im Aufbau) | Optionales gemeinsames Konto: Anmeldung mit Code per Mail, Freigaben je Tool, Seite „Mein Konto“ mit der Übersicht aus allen verbundenen Tools | [druXter/konto](https://github.com/druXter/konto) (privat) |
+| **konto** | Optionales gemeinsames Konto: Anmeldung mit Code per Mail, Freigaben je Tool, Seite „Mein Konto“ mit der Übersicht aus allen verbundenen Tools | [druXter/konto](https://github.com/druXter/konto) (privat) |
 | **suite-kit** | Gemeinsame Konto-Föderation und Oberfläche (dieses Repo) | [druXter/suite-kit](https://github.com/druXter/suite-kit) |
 
 Jedes Tool hat sein eigenes README mit Funktionen, Einrichtung und Betrieb. Hier steht, was für **alle** gilt.
 
 Ideen für Erweiterungen und neue Tools sammelt [docs/IDEEN.md](docs/IDEEN.md), mit Bewertung und Status pro Idee
 (zuletzt bewertet am 2026-10-07, zuletzt ergänzt am 2026-10-30), darunter das Suite-Paket für ein gemeinsames Deployment. Offene Wartungs- und
-Betriebsaufgaben, die mehrere Tools betreffen (z.B. Node-Updates), stehen in [TODO.md](TODO.md). Der Entwurf für ein
-gemeinsames, optionales Konto (Idee N20) steht in [docs/KONZEPT-KONTO.md](docs/KONZEPT-KONTO.md).
+Betriebsaufgaben, die mehrere Tools betreffen (z.B. Node-Updates), stehen in [TODO.md](TODO.md). Das Konzept für
+das gemeinsame, optionale Konto (Idee N20) samt Umzugsplan steht in `konto/docs/KONZEPT.md`.
 
 Die Sicherheitsprüfung von suite-kit vom November 2026 steht in [docs/AUDIT-2026-11.md](docs/AUDIT-2026-11.md): 13 Funde
 (A-01 bis A-13), alle behoben (v0.11.1 bis v0.13.0); je Fund ein Regressionstest in `test/audit-2026-11.test.ts`.
