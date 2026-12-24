@@ -25,7 +25,8 @@ Jedes Tool hat sein eigenes README mit Funktionen, Einrichtung und Betrieb. Hier
 
 Ideen für Erweiterungen und neue Tools sammelt [docs/IDEEN.md](docs/IDEEN.md), mit Bewertung und Status pro Idee
 (zuletzt bewertet am 2026-10-07, zuletzt ergänzt am 2026-10-30), darunter das Suite-Paket für ein gemeinsames Deployment. Offene Wartungs- und
-Betriebsaufgaben, die mehrere Tools betreffen (z.B. Node-Updates), stehen in [TODO.md](TODO.md).
+Betriebsaufgaben, die mehrere Tools betreffen (z.B. Node-Updates), stehen in [TODO.md](TODO.md). Der Entwurf für ein
+gemeinsames, optionales Konto (Idee N20) steht in [docs/KONZEPT-KONTO.md](docs/KONZEPT-KONTO.md).
 
 Die Sicherheitsprüfung von suite-kit vom November 2026 steht in [docs/AUDIT-2026-11.md](docs/AUDIT-2026-11.md): 13 Funde
 (A-01 bis A-13), alle behoben (v0.11.1 bis v0.13.0); je Fund ein Regressionstest in `test/audit-2026-11.test.ts`.
