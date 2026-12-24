@@ -52,8 +52,8 @@ Empfänger (siehe `mapAdminRole`).
 
 ## Teilnehmenden-Bestätigung (ab v0.2.0)
 
-Für **Teilnehmendenkonten** (Gäste, Abstimmende, ohne jede Verwaltungsrolle - heute nur
-`GuestUser` in rsvp-app) gibt es eine eigene Bestätigung, angefordert mit
+Für **Teilnehmendenkonten** (Gäste, Abstimmende, ohne jede Verwaltungsrolle - `GuestUser` in
+rsvp-app und alle Konten im optionalen Tool Konto) gibt es eine eigene Bestätigung, angefordert mit
 `/api/suite/authorize?app=…&state=…&kind=participant`:
 
 * Header: `{"alg":"EdDSA","typ":"suite-participant+v1","kid":"…"}` - **eigener `typ`, kein
@@ -62,7 +62,12 @@ Für **Teilnehmendenkonten** (Gäste, Abstimmende, ohne jede Verwaltungsrolle - 
   Creator); einen unbekannten `typ` lehnt dagegen jede Version ab. Umgekehrt ignoriert ein
   älterer Anbieter `kind` und schickt eine Login-Bestätigung - der Empfänger lehnt sie als
   falschen Typ ab. Beide Richtungen scheitern also sicher.
-* Payload: `iss`, `aud`, `sub`, `name`, `nonce`, `iat`, `exp` - **keine E-Mail, keine Rolle**.
+* Payload: `iss`, `aud`, `sub`, `name`, `nonce`, `iat`, `exp` - **nie eine Rolle, normalerweise keine E-Mail**.
+* **Adresse auf Anfrage (ab v0.23.0):** Tools, die Erinnerungen verschicken, brauchen eine bestätigte Adresse. Steht das
+  Tool beim Anbieter zusätzlich in `SUITE_PARTICIPANT_EMAIL_APPS`, enthält die Bestätigung `email` (klein geschrieben),
+  und die Zustimmungsseite nennt die Adresse ausdrücklich. Kommt ein Tool später auf die Liste, fragt der Anbieter neu.
+  Empfänger vor v0.23.0 lehnen eine Bestätigung mit `email` ab (`bad-claims`): erst den Empfänger aktualisieren, dann
+  eintragen. Die Adresse ist eine Angabe, keine Identität (Sicherheitsregel 1).
 * `sub` ist eine **paarweise Kennung**: für jeden Empfänger eine andere, sodass Empfänger
   Personen nicht untereinander verknüpfen können. Wie der Anbieter sie bildet, ist seine Sache
   (rsvp-app: zufällig, gespeichert zusammen mit der Zustimmung).
@@ -86,13 +91,16 @@ etwa der Stand in einer Gruppenkasse). Dafür fragt er jedes Tool, dem die Perso
   Payload `iss`, `aud`, `sub` (die paarweise Kennung genau dieses Tools), `nonce: "overview"`, `iat`, `exp` (höchstens
   60 Sekunden) - **kein Name, keine E-Mail**. Signiert mit dem Schlüssel des Anbieters; das Tool prüft mit den
   Schlüsseln aus dessen Discovery (kein eigenes Secret je Paar) und nimmt sie nur von Anbietern mit `participants: true`.
-* Antwort: JSON `{ "version": 1, "items": [{ "title", "url", "detail"?, "badge"?, "tone"? }] }`, höchstens 20 Einträge,
+* Antwort: JSON `{ "version": 1, "items": [{ "title", "url", "detail"?, "badge"?, "tone"?, "at"?, "todo"?, "links"? }] }`, höchstens 20 Einträge,
   `tone` `positive`, `negative` oder `neutral`. Nur Titel, kurze Angaben und Links **ins Tool** (der Anbieter verwirft
   Links auf andere Origins). Kennt das Tool die Kennung nicht: leere Liste, kein Fehler.
+* Seit v0.23.0, alle optional: `at` (Zeitpunkt, ISO 8601 **mit Zeitzone**), `todo: true` (die Person muss noch etwas tun)
+  und `links` (bis zu 6 weitere Knöpfe `{ "label", "url" }`, ebenfalls nur ins Tool). Ältere Anbieter übergehen die
+  Felder. Ungültige Werte lassen nur das Feld wegfallen, nicht den Eintrag.
 * Nur lesen. Die Anfrage ändert nichts, deshalb der feste `nonce`; sie geht nur von Server zu Server.
 
 API: `issueOverviewRequest`, `verifyOverviewRequest`, `buildOverviewResponse`, `parseOverviewResponse`, `fetchOverview`
-(POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 50 kB, `null` bei jedem Fehler).
+(POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 150 kB, `null` bei jedem Fehler).
 
 ## Discovery
 
@@ -142,6 +150,7 @@ klappt beim nächsten Versuch. Den Ablauf prüfen `test/rotation.test.ts` (hier)
 | `SUITE_SIGNING_KEY_PREVIOUS` | Anbieter | Optional, nur während einer Schlüsselrotation. |
 | `SUITE_TRUSTED_APPS` | Anbieter | Kommagetrennte Origins der Tools, die Bestätigungen empfangen dürfen. |
 | `SUITE_PARTICIPANT_APPS` | Anbieter | Ab v0.2.0: Origins der Tools, die Teilnehmenden-Bestätigungen bekommen. Leer = keine. |
+| `SUITE_PARTICIPANT_EMAIL_APPS` | Anbieter | Ab v0.23.0: Tools aus `SUITE_PARTICIPANT_APPS`, die dabei auch die bestätigte E-Mail-Adresse bekommen. Leer = keine. |
 | `SUITE_IDPS` | Empfänger | Anbieter, deren Logins akzeptiert werden: Origins kommagetrennt oder JSON `[{"issuer","label","autoProvision","mapAdminRole","participants"}]`. |
 
 `autoProvision` (Standard `true`): erster Login legt automatisch ein lokales Konto
@@ -156,8 +165,9 @@ gelten mit Warnung im Log als `false`, nie als „an“.
    einem bestehenden lokalen Konto über die E-Mail - Verknüpfung nur bewusst aus einer
    bestehenden Sitzung heraus. Trifft ein neuer föderierter Login auf eine bereits
    vergebene lokale E-Mail, wird er mit Hinweis abgelehnt.
-2. **Keine Ketten:** Ein Tool stellt Bestätigungen nur für Konten mit lokalen
-   Zugangsdaten aus, nie für Konten, die selbst föderiert sind.
+2. **Keine Ketten:** Ein Tool stellt Bestätigungen nur für Konten aus, die sich bei ihm selbst
+   anmelden (Passwort oder Code per Mail), nie für Konten, die selbst föderiert sind. Das Tool Konto
+   nimmt deshalb gar keine fremden Anmeldungen an: `SUITE_IDPS` gibt es dort nicht.
 3. **`state`-Cookie** ist einmalig (nach dem Callback löschen), `HttpOnly`, `Secure`,
    `SameSite=Lax`, kurze Lebensdauer (≈ 10 min).
 4. **Session-Cookies** mit `__Host-`-Präfix (ohne `Domain`): Die Tools laufen auf

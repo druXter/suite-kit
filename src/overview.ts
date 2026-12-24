@@ -5,7 +5,7 @@ import { singleLine } from '../web/text.js'
 import { readLimitedText } from '../web/body.js'
 
 /**
- * Übersicht für Teilnehmende (Idee Q15): Der Anbieter der Teilnehmendenkonten (rsvp-app, „Mein Konto“) fragt ein
+ * Übersicht für Teilnehmende (Idee Q15): Der Anbieter der Teilnehmendenkonten (rsvp-app oder Konto, „Mein Konto“) fragt ein
  * anderes Tool, was es für eine Person gerade hat - etwa „Silvester-Hütte: du bekommst 23,40 €“ aus einer Gruppenkasse.
  *
  * - Anfrage: kompaktes JWS wie die Teilnehmenden-Bestätigung (participant.ts), EIGENER `typ`, signiert mit dem
@@ -15,7 +15,8 @@ import { readLimitedText } from '../web/body.js'
  *   nichts, sie gilt höchstens 60 Sekunden und geht nur von Server zu Server.
  * - Antwort: JSON { version: 1, items: [...] } mit höchstens MAX_OVERVIEW_ITEMS Einträgen - nur Titel, kurze Angaben
  *   und Links ins Tool, keine Personen. Kennt das Tool die Person nicht: leere Liste. Links nur auf den Origin des
- *   Tools (parseOverviewResponse verwirft alles andere).
+ *   Tools (parseOverviewResponse verwirft alles andere). Seit v0.23.0 optional: `at` (Zeitpunkt, für „Als Nächstes“),
+ *   `todo` (die Person muss noch etwas tun) und `links` (weitere Knöpfe). Ältere Anbieter übergehen sie.
  *
  * Endpunkt beim Tool: POST /api/suite/overview, Body = Anfrage (text/plain).
  */
@@ -24,10 +25,24 @@ export const OVERVIEW_REQUEST_TYP = 'suite-overview-request+v1'
 export const OVERVIEW_NONCE = 'overview'
 export const OVERVIEW_PATH = '/api/suite/overview'
 export const MAX_OVERVIEW_ITEMS = 20
-export const OVERVIEW_LIMITS = { title: 120, detail: 200, badge: 40, url: 500 } as const
+export const MAX_OVERVIEW_LINKS = 6
+export const OVERVIEW_LIMITS = { title: 120, detail: 200, badge: 40, url: 500, label: 60 } as const
 
 export type OverviewTone = 'positive' | 'negative' | 'neutral'
-export type OverviewItem = { title: string; url: string; detail?: string; badge?: string; tone?: OverviewTone }
+export type OverviewLink = { label: string; url: string }
+export type OverviewItem = {
+  title: string
+  url: string
+  detail?: string
+  badge?: string
+  tone?: OverviewTone
+  /** Zeitpunkt (ISO 8601 mit Zeitzone), z.B. Beginn des Termins oder der Schicht. */
+  at?: string
+  /** Es ist noch etwas zu tun, z.B. auf eine Einladung zu antworten. */
+  todo?: true
+  /** Weitere Knöpfe, höchstens MAX_OVERVIEW_LINKS. */
+  links?: OverviewLink[]
+}
 export type OverviewResponse = { version: 1; items: OverviewItem[] }
 
 export type OverviewClaims = { iss: string; aud: string; sub: string; iat: number; exp: number }
@@ -68,17 +83,54 @@ function text(value: unknown, max: number): string | null {
   return line ? line.slice(0, max) : null
 }
 
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})$/
+
+/** Nur mit Zeitzone: Ohne sie hinge die Uhrzeit davon ab, wo der Server des Anbieters steht. */
+function isoTime(value: unknown): string | null {
+  if (typeof value !== 'string' || !ISO_TIME.test(value)) return null
+  const time = new Date(value)
+  return Number.isNaN(time.getTime()) ? null : time.toISOString()
+}
+
+/** Link ins Tool selbst, sonst null. */
+function toolUrl(value: unknown, toolOrigin: string): string | null {
+  if (typeof value !== 'string' || value.length > OVERVIEW_LIMITS.url) return null
+  try {
+    const url = new URL(value)
+    return url.origin === toolOrigin ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+function linkList(value: unknown, url: (value: unknown) => string | null): OverviewLink[] {
+  if (!Array.isArray(value)) return []
+  return value.slice(0, MAX_OVERVIEW_LINKS).flatMap((raw: unknown) => {
+    if (typeof raw !== 'object' || raw === null) return []
+    const label = text((raw as Record<string, unknown>).label, OVERVIEW_LIMITS.label)
+    const href = url((raw as Record<string, unknown>).url)
+    return label && href ? [{ label, url: href }] : []
+  })
+}
+
 /** Antwort bauen (Tool): kürzt und begrenzt, damit sie die Prüfung beim Anbieter sicher besteht. */
 export function buildOverviewResponse(items: OverviewItem[]): OverviewResponse {
   return {
     version: 1,
-    items: items.slice(0, MAX_OVERVIEW_ITEMS).map(item => ({
-      title: text(item.title, OVERVIEW_LIMITS.title) ?? '',
-      url: item.url,
-      ...(text(item.detail, OVERVIEW_LIMITS.detail) ? { detail: text(item.detail, OVERVIEW_LIMITS.detail)! } : {}),
-      ...(text(item.badge, OVERVIEW_LIMITS.badge) ? { badge: text(item.badge, OVERVIEW_LIMITS.badge)! } : {}),
-      ...(item.tone ? { tone: item.tone } : {})
-    })).filter(item => item.title)
+    items: items.slice(0, MAX_OVERVIEW_ITEMS).map(item => {
+      const at = isoTime(item.at)
+      const links = linkList(item.links, url => (typeof url === 'string' ? url : null))
+      return {
+        title: text(item.title, OVERVIEW_LIMITS.title) ?? '',
+        url: item.url,
+        ...(text(item.detail, OVERVIEW_LIMITS.detail) ? { detail: text(item.detail, OVERVIEW_LIMITS.detail)! } : {}),
+        ...(text(item.badge, OVERVIEW_LIMITS.badge) ? { badge: text(item.badge, OVERVIEW_LIMITS.badge)! } : {}),
+        ...(item.tone ? { tone: item.tone } : {}),
+        ...(at ? { at } : {}),
+        ...(item.todo ? { todo: true as const } : {}),
+        ...(links.length ? { links } : {})
+      }
+    }).filter(item => item.title)
   }
 }
 
@@ -95,18 +147,23 @@ export function parseOverviewResponse(value: unknown, toolOrigin: string): Overv
     if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) continue
     const entry = raw as Record<string, unknown>
     const title = text(entry.title, OVERVIEW_LIMITS.title)
-    if (!title || typeof entry.url !== 'string' || entry.url.length > OVERVIEW_LIMITS.url) continue
-    let url: URL
-    try {
-      url = new URL(entry.url)
-    } catch {
-      continue
-    }
-    if (url.origin !== toolOrigin) continue
+    const url = toolUrl(entry.url, toolOrigin)
+    if (!title || !url) continue
     const detail = text(entry.detail, OVERVIEW_LIMITS.detail)
     const badge = text(entry.badge, OVERVIEW_LIMITS.badge)
     const tone = entry.tone === 'positive' || entry.tone === 'negative' || entry.tone === 'neutral' ? entry.tone : undefined
-    parsed.push({ title, url: url.href, ...(detail ? { detail } : {}), ...(badge ? { badge } : {}), ...(tone ? { tone } : {}) })
+    const at = isoTime(entry.at)
+    const links = linkList(entry.links, link => toolUrl(link, toolOrigin))
+    parsed.push({
+      title,
+      url,
+      ...(detail ? { detail } : {}),
+      ...(badge ? { badge } : {}),
+      ...(tone ? { tone } : {}),
+      ...(at ? { at } : {}),
+      ...(entry.todo === true ? { todo: true as const } : {}),
+      ...(links.length ? { links } : {})
+    })
   }
   return parsed
 }
@@ -126,7 +183,7 @@ export async function fetchOverview(toolOrigin: string, request: string, opts: {
       signal: AbortSignal.timeout(opts.timeoutMs ?? 3000)
     })
     if (!response.ok) return null
-    const body = await readLimitedText(response, opts.maxBytes ?? 50_000)
+    const body = await readLimitedText(response, opts.maxBytes ?? 150_000)
     return body === null ? null : parseOverviewResponse(JSON.parse(body), toolOrigin)
   } catch {
     return null

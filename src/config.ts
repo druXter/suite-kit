@@ -43,6 +43,19 @@ export function parseTrustedApps(value: string | undefined, name = 'SUITE_TRUSTE
 }
 
 /**
+ * SUITE_PARTICIPANT_EMAIL_APPS (Anbieter, seit v0.23.0): Tools, deren Teilnehmenden-Bestätigung auch die bestätigte
+ * E-Mail-Adresse trägt. Nur Tools, die auch in SUITE_PARTICIPANT_APPS stehen - die Liste erweitert, was ein Tool
+ * bekommt, sie lässt keines neu zu.
+ */
+export function parseParticipantEmailApps(value: string | undefined, participantApps: string[]): string[] {
+  return parseTrustedApps(value, 'SUITE_PARTICIPANT_EMAIL_APPS').filter(app => {
+    if (participantApps.includes(app)) return true
+    console.warn(`[suite-kit] SUITE_PARTICIPANT_EMAIL_APPS: "${app}" steht nicht in SUITE_PARTICIPANT_APPS und wird ignoriert`)
+    return false
+  })
+}
+
+/**
  * SUITE_IDPS (Empfänger-Seite): Anbieter, deren Logins dieses Tool akzeptiert. Entweder
  * kommagetrennte Origins (`https://rsvp.example.de,https://plaetze.example.de`) mit
  * den Standardwerten, oder ein JSON-Array für Einzeleinstellungen:

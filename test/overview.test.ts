@@ -5,7 +5,7 @@ import { b64uDecode } from '../src/base64url.js'
 import { issueLoginAssertion } from '../src/assertion.js'
 import { issueParticipantAssertion } from '../src/participant.js'
 import {
-  buildOverviewResponse, issueOverviewRequest, MAX_OVERVIEW_ITEMS, OVERVIEW_REQUEST_TYP, parseOverviewResponse, verifyOverviewRequest
+  buildOverviewResponse, issueOverviewRequest, MAX_OVERVIEW_ITEMS, MAX_OVERVIEW_LINKS, OVERVIEW_REQUEST_TYP, parseOverviewResponse, verifyOverviewRequest
 } from '../src/overview.js'
 import { generateKeyPair, loadSigner } from '../src/keys.js'
 
@@ -65,5 +65,28 @@ test('Antwort: nur Links auf das Tool, Felder gekürzt, höchstens MAX_OVERVIEW_
 test('buildOverviewResponse besteht parseOverviewResponse', () => {
   const built = buildOverviewResponse([{ title: 'T'.repeat(300), url: `${TOOL}/b/1`, badge: 'b'.repeat(80) }, { title: '  ', url: `${TOOL}/b/2` }])
   assert.equal(built.items.length, 1)
+  assert.deepEqual(parseOverviewResponse(JSON.parse(JSON.stringify(built)), TOOL), built.items)
+})
+
+test('Zeitpunkt, „zu tun“ und weitere Links (v0.23.0): nur gültige Werte, Links nur ins Tool', () => {
+  const parse = (entry: object) => parseOverviewResponse({ version: 1, items: [{ title: 'Grillabend', url: `${TOOL}/r/1`, ...entry }] }, TOOL)![0]
+  assert.deepEqual(parse({ at: '2027-01-15T19:00:00+01:00', todo: true, links: [{ label: 'Zeitplan', url: `${TOOL}/go/zeitplan` }] }), {
+    title: 'Grillabend', url: `${TOOL}/r/1`, at: '2027-01-15T18:00:00.000Z', todo: true, links: [{ label: 'Zeitplan', url: `${TOOL}/go/zeitplan` }]
+  })
+  // Ohne Zeitzone, kein Datum, falsche Typen: das Feld fehlt, der Eintrag bleibt.
+  for (const at of ['2027-01-15T19:00:00', '2027-01-15', '2027-13-45T19:00:00Z', 'morgen', 1_800_000_000, null]) assert.equal('at' in parse({ at }), false)
+  for (const todo of [false, 'true', 1]) assert.equal('todo' in parse({ todo }), false)
+  const links = [
+    { label: 'Fremd', url: 'https://boese.example/' }, { label: 'Skript', url: 'javascript:alert(1)' }, { label: ' ', url: `${TOOL}/leer` },
+    { label: 'Ohne Adresse' }, 'kein Objekt', { label: 'Gut\nso', url: `${TOOL}/gut` }, { label: 'Zu viel', url: `${TOOL}/7` }
+  ]
+  assert.deepEqual(parse({ links }).links, [{ label: 'Gut so', url: `${TOOL}/gut` }])
+  assert.equal('links' in parse({ links: 'x' }), false)
+})
+
+test('buildOverviewResponse mit allen Feldern besteht parseOverviewResponse', () => {
+  const links = Array.from({ length: 9 }, (_, i) => ({ label: `Link ${i} ${'x'.repeat(80)}`, url: `${TOOL}/l/${i}` }))
+  const built = buildOverviewResponse([{ title: 'Schicht', url: `${TOOL}/s/1`, at: '2027-01-15T18:00:00.000Z', todo: true, links }])
+  assert.equal(built.items[0].links!.length, MAX_OVERVIEW_LINKS)
   assert.deepEqual(parseOverviewResponse(JSON.parse(JSON.stringify(built)), TOOL), built.items)
 })

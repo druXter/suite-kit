@@ -19,6 +19,7 @@ Datenschutz, Tests, Doku), steht in [docs/KONVENTIONEN.md](docs/KONVENTIONEN.md)
 | **zeitplan** | Ablauf großer Events mit Live-Prognose: Gästeansicht, Anzeigetafel, Live-Steuerung fürs Handy; an rsvp-app anbindbar | [druXter/zeitplan](https://github.com/druXter/zeitplan) |
 | **schichten** | Dienste und Schichten für Helfer\*innen: Eintragen ohne Konto, Tauschbörse, Erinnerungen, Abhaken vor Ort; an rsvp-app (Helfer-Zusagen) und Zeitplan (Schicht folgt Programmpunkt) anbindbar | [druXter/schichten](https://github.com/druXter/schichten) (privat) |
 | **wichteln** | Wichteln (Secret Santa): Beitreten ohne Konto, Wunschzettel, Adresse nur für den eigenen Wichtel, Auslosen (Kreis, Paare, frei, Ausschlüsse) oder von Hand; an rsvp-app anbindbar (Zusagen werden eingeladen) | [druXter/wichteln](https://github.com/druXter/wichteln) (privat) |
+| **konto** (im Aufbau) | Optionales gemeinsames Konto: Anmeldung mit Code per Mail, Freigaben je Tool, Seite „Mein Konto“ mit der Übersicht aus allen verbundenen Tools | [druXter/konto](https://github.com/druXter/konto) (privat) |
 | **suite-kit** | Gemeinsame Konto-Föderation und Oberfläche (dieses Repo) | [druXter/suite-kit](https://github.com/druXter/suite-kit) |
 
 Jedes Tool hat sein eigenes README mit Funktionen, Einrichtung und Betrieb. Hier steht, was für **alle** gilt.
@@ -53,8 +54,8 @@ Gleich in allen Tools, READMEs und Datenschutzerklärungen (Code-Bezeichner und 
 
 * **Verwaltungskonto:** Konto mit der Rolle Admin, Creator oder Moderator (Code: `User`). Damit legt man Inhalte an
   und verwaltet sie. In der Oberfläche heißt die Kontenliste „Konten“, der Bereich „Verwaltung“.
-* **Teilnehmendenkonto:** freiwilliges Konto für Gäste und Abstimmende, ohne jede Verwaltungsrolle. Heute nur in
-  rsvp-app (`GuestUser`, unter „Mein Konto“; früher „Nutzer-Konto“).
+* **Teilnehmendenkonto:** freiwilliges Konto für Gäste und Abstimmende, ohne jede Verwaltungsrolle. In
+  rsvp-app (`GuestUser`, unter „Mein Konto“; früher „Nutzer-Konto“) und im optionalen Tool Konto.
 * **Admin** ist nur der Name einer Rolle, nie eine Kontoart: „Konto mit Admin-Rolle“, nicht „Admin-Konto“.
 
 Dieselbe Person kann ein Verwaltungs- und ein Teilnehmendenkonto haben; die beiden bleiben bewusst getrennt. In
@@ -81,7 +82,7 @@ Wichtige Regeln (Details und Begründungen: [docs/PROTOCOL.md](docs/PROTOCOL.md)
 * **Identität = (Anbieter, Konto-ID)**, nie die E-Mail. Es gibt **kein automatisches Zusammenführen** über die E-Mail: Hat
   der Empfänger schon ein lokales Konto mit derselben Adresse, wird der Verbund-Login abgelehnt. Man verknüpft bewusst aus
   einer bestehenden Sitzung heraus (Konto-Einstellungen).
-* **Keine Ketten:** Ein Tool bestätigt nur Konten mit lokalem Passwort, nie rein föderierte.
+* **Keine Ketten:** Ein Tool bestätigt nur Konten, die sich bei ihm selbst anmelden, nie rein föderierte.
 * **Rollen:** `autoProvision` (erster Login legt automatisch ein Konto an) und `mapAdminRole` (Admin bleibt Admin) sind
   **pro Anbieter** einstellbar. Sinnvolle Voreinstellung: ein Tool, dessen Konten nur Admins anlegen dürfen, setzt
   `autoProvision: false`; `mapAdminRole` bleibt aus, Admin-Rechte vergibt man lokal. Ebenso tragen Tools, deren Konten
@@ -135,7 +136,8 @@ Identisch in jedem Tool der Suite:
 | `SUITE_SIGNING_KEY` | Anbieter | Privater Ed25519-Schlüssel dieses Tools (`node node_modules/suite-kit/bin/suite-keygen.js`). Leer = stellt keine Anmeldungen aus. |
 | `SUITE_SIGNING_KEY_PREVIOUS` | Anbieter | Nur während eines Schlüsselwechsels (Ablauf: [docs/PROTOCOL.md](docs/PROTOCOL.md#schlüsselwechsel)). |
 | `SUITE_TRUSTED_APPS` | Anbieter | Kommagetrennte Origins der Tools, die Anmeldungen von hier empfangen dürfen. |
-| `SUITE_PARTICIPANT_APPS` | Anbieter | Tools, die Anmeldungen mit **Teilnehmendenkonten** von hier bekommen (ab v0.2.0, heute nur rsvp-app als Anbieter). |
+| `SUITE_PARTICIPANT_APPS` | Anbieter | Tools, die Anmeldungen mit **Teilnehmendenkonten** von hier bekommen (ab v0.2.0; Anbieter sind rsvp-app und Konto). |
+| `SUITE_PARTICIPANT_EMAIL_APPS` | Anbieter | Davon die Tools, die dabei auch die bestätigte E-Mail-Adresse bekommen (ab v0.23.0). Leer = keine. |
 | `SUITE_IDPS` | Empfänger | Tools, deren Konten hier zugelassen sind: Origins kommagetrennt oder JSON `[{"issuer","label","autoProvision","mapAdminRole","participants"}]`. `participants: true` nimmt zusätzlich Teilnehmendenkonten an (ab v0.2.0). |
 | `SUITE_LOGIN_REDIRECT` | Empfänger | Optional: bevorzugter Anbieter, ein Origin aus `SUITE_IDPS`. Die Login-Seite leitet ohne Sitzung direkt dorthin weiter (Regeln unten unter „Ein weiteres Tool anbinden“). Leer = Formular wie bisher. |
 | `TRUST_PROXY_HOPS` | beide | Wie viele Reverse Proxys vor dem Tool stehen (für die IP der Anmelde-Drosselung). **Messen, nicht raten** - siehe unten. |
@@ -288,6 +290,10 @@ Was jedes Tool braucht und überall gleich funktionieren muss, kommt aus suite-k
   * `solvePowChallenge`, `POW_FIELD`, `POW_MESSAGE`, `POW_ENDPOINT` - Bot-Schutz (Proof-of-Work), Teil für den Browser.
 * `suite-kit` (Node):
   * `safeEqual` - Konstantzeitvergleich für Geheimnisse.
+  * `createLoginCode`, `redeemLoginCode`, `formatLoginCode` (seit v0.23.0) - Anmeldung mit sechsstelligem Code per Mail
+    (Idee Q18): gilt 10 Minuten, einmal, für 5 Versuche und nur im anfordernden Browser. In der Datenbank steht ein HMAC
+    mit einem Geheimnis des Servers. `redeemLoginCode` zählt erst den Versuch und vergleicht dann; Speicher, Cookie, Mail und
+    die Drosselung je Adresse und IP bringt das Tool mit (`LoginCodeStore`).
   * `signLinkMessage`, `verifyLinkMessage` - fachliche Nachrichten zwischen zwei Tools mit gemeinsamem Secret
     (`{ typ, aud, ...felder, iat, exp }`, HMAC-SHA256, höchstens eine Stunde gültig; Regeln in KONVENTIONEN.md).
   * `powChallengeResponse`, `powError`, `createPowChallenge`, `verifyPowSolution` - Bot-Schutz für öffentliche
