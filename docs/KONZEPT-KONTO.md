@@ -1,6 +1,6 @@
 # Konto – Konzept
 
-Stand: 2026-12-24, Idee N20 aus [IDEEN.md](IDEEN.md). **Entwurf, noch nichts umgesetzt.** Entscheidungen des Nutzers
+Stand: 2026-12-24, Idee N20 aus [IDEEN.md](IDEEN.md). **Entschieden, Phase 0 läuft.** Die Entscheidungen
 stehen in Abschnitt 11. Sobald es das Repo `konto` gibt, zieht diese Datei dorthin um (`docs/KONZEPT.md`).
 
 ## 0. Ziel und Grundsätze
@@ -27,8 +27,8 @@ was die anderen Tools für die Person haben. Es übernimmt das, was heute nebenb
    jedem Aufruf frisch ab und speichert sie nicht.
 5. **Fällt Konto aus, laufen die Tools weiter:** Links und bestehende Sitzungen gelten, die Verwaltung kommt lokal hinein.
 
-**Leitprinzip 2 ändert sich.** Es lautet heute: „Konten gehören dem Tool. […] Es gibt keinen zentralen
-Identitätsanbieter, der ausfallen oder kompromittiert werden könnte.“ In der Praxis ist rsvp-app inzwischen genau das,
+**Leitprinzip 2 ist geändert** (README, 2026-12-24). Bisher lautete es: „Konten gehören dem Tool. […] Es gibt keinen zentralen
+Identitätsanbieter, der ausfallen oder kompromittiert werden könnte.“ In der Praxis war rsvp-app inzwischen genau das,
 nur mit Gästelisten und Essenswünschen in derselben Datenbank. Neuer Wortlaut:
 
 > **Konten gehören dem Tool.** Jedes Tool legt und verwaltet seine Konten selbst und bleibt ohne fremde Anmeldung voll
@@ -232,8 +232,8 @@ nicht erreichbarem Konto und einer, der beweist, dass ein Konto ohne Verwaltungs
 
 | # | Frage | Empfehlung | Entscheidung |
 | --- | --- | --- | --- |
-| E1 | Leitprinzip 2 wie in Abschnitt 0 ändern? | ja, sonst passt das Tool nicht zur Suite | offen |
-| E2 | Name und Adresse | „Konto“, `konto.ramonroeser.de` | offen |
-| E3 | Darf sich jede\*r registrieren? | ja, wie heute bei „Mein Konto“; Rechte entstehen dadurch nirgends | offen |
-| E4 | AStA-Instanzen anbinden? | nein, sie bleiben allein. Falls gewünscht, später ein eigenes Konto unter `campus-koblenz.app`, nie das private | offen |
-| E5 | Übersicht für die Verwaltung (Q13) auch in Konto? | später ja, dann hätte sie einen Ort mit Anmeldung | offen |
+| E1 | Leitprinzip 2 wie in Abschnitt 0 ändern? | ja, sonst passt das Tool nicht zur Suite | ja (2026-12-24) |
+| E2 | Name und Adresse | „Konto“, `konto.ramonroeser.de` | ja (2026-12-24) |
+| E3 | Darf sich jede\*r registrieren? | ja, wie heute bei „Mein Konto“; Rechte entstehen dadurch nirgends | ja (2026-12-24) |
+| E4 | AStA-Instanzen anbinden? | nein, sie bleiben allein. Falls gewünscht, später ein eigenes Konto unter `campus-koblenz.app`, nie das private | vorerst nicht anbinden (2026-12-24) |
+| E5 | Übersicht für die Verwaltung (Q13) auch in Konto? | später ja, dann hätte sie einen Ort mit Anmeldung | ja, später (2026-12-24) |

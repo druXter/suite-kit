@@ -35,8 +35,9 @@ Die Sicherheitsprüfung von suite-kit vom November 2026 steht in [docs/AUDIT-202
 
 1. **Eigenständig zuerst.** Ohne Konfiguration der Suite verhält sich jedes Tool wie ein einzelnes Programm - es gibt
    nicht einmal einen Login-Button für andere Tools. Die Verzahnung ist immer ein Zusatz, nie eine Voraussetzung.
-2. **Konten gehören dem Tool.** Jedes Tool legt und verwaltet seine Konten selbst (E-Mail, Passwort, Rolle). Es gibt
-   keinen zentralen Identitätsanbieter, der ausfallen oder kompromittiert werden könnte.
+2. **Konten gehören dem Tool.** Jedes Tool legt und verwaltet seine Konten selbst (E-Mail, Passwort, Rolle) und bleibt
+   ohne fremde Anmeldung voll nutzbar. Ein gemeinsames Konto ist ein Zusatz: Es beweist nur, wer jemand ist, und kein
+   Tool darf davon abhängen.
 3. **Vertrauen ist ausdrücklich und einseitig konfiguriert.** Ein Tool nimmt Anmeldungen nur von Tools an, die der
    Betreiber in `SUITE_IDPS` eingetragen hat, und stellt Anmeldungen nur für Tools aus, die in `SUITE_TRUSTED_APPS`
    stehen.
