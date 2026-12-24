@@ -1,6 +1,6 @@
 # Konto – Konzept
 
-Stand: 2026-12-24, Idee N20 aus [IDEEN.md](IDEEN.md). **Entschieden, Phase 0 läuft.** Die Entscheidungen
+Stand: 2026-12-24, Idee N20 aus [IDEEN.md](IDEEN.md). **Entschieden, Phase 0 umgesetzt.** Die Entscheidungen
 stehen in Abschnitt 11. Sobald es das Repo `konto` gibt, zieht diese Datei dorthin um (`docs/KONZEPT.md`).
 
 ## 0. Ziel und Grundsätze
@@ -193,10 +193,10 @@ nur in Konto neu dazukam, müsste sich nach einem Rückweg in rsvp-app über „
 
 ## 8. Ausfallsicherheit
 
-* **Lokaler Zugang für die Verwaltung:** Konten ohne Passwort können sich heute keines setzen (`changePassword` und der
-  Reset verlangen ein vorhandenes, Admins haben gar keinen Reset). Neu in allen Tools: angemeldet unter „Konto“ ein erstes
-  Passwort festlegen, bestätigt über einen Link per Mail. `/login?local=1` gibt es schon. Das hilft sofort, auch ohne
-  Konto.
+* **Lokaler Zugang für die Verwaltung** (umgesetzt in Phase 0): Konten ohne Passwort konnten sich keines setzen
+  (`changePassword` und der Reset verlangen ein vorhandenes, Admins haben gar keinen Reset). Jetzt lassen sie sich in
+  allen Tools angemeldet unter „Mein Konto“ einen Link für ein erstes Passwort schicken (`requestFirstPassword`), danach
+  hilft `/login?local=1` auch bei einem Ausfall. Das gilt auch ohne Konto.
 * **Bestehende Sitzungen** in den Tools laufen weiter (Verwaltung wie bisher, Teilnehmende 24 Stunden).
 * **Gäste** kommen über ihre Links hinein, verlorene schickt das Tool zu (Q17).
 * **Schlüssel von Konto bekannt geworden:** Notfallablauf in PROTOCOL.md. Ein Angreifer könnte sich bis dahin als jede
@@ -208,7 +208,7 @@ Jede Phase ist für sich nützlich und kann stehen bleiben.
 
 | Phase | Inhalt | Aufwand |
 | --- | --- | --- |
-| 0 | Ohne Konto nützlich: erstes Passwort festlegen (Abschnitt 8), „Meine Links zuschicken“ (Q17) | M |
+| 0 | **Umgesetzt (2026-12-24).** Ohne Konto nützlich: erstes Passwort festlegen (Abschnitt 8), „Meine Links zuschicken“ (Q17) | M |
 | 1 | Tool Konto: Anmeldung mit Code, Freigaben, Übersicht, Einstellungen, Löschen; suite-kit dazu | L |
 | 2 | rsvp-app, Haushaltsbuch und Abstimmungstool nehmen Konto an, Umzug der Gästekonten | M–L |
 | 3 | Verwaltungszugang, Passkeys (Q9), Umstellung der 10 Tools | M |
