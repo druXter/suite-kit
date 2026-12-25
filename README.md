@@ -138,7 +138,7 @@ Identisch in jedem Tool der Suite:
 | `SUITE_TRUSTED_APPS` | Anbieter | Kommagetrennte Origins der Tools, die Anmeldungen von hier empfangen dürfen. |
 | `SUITE_PARTICIPANT_APPS` | Anbieter | Tools, die Anmeldungen mit **Teilnehmendenkonten** von hier bekommen (ab v0.2.0; Anbieter sind rsvp-app und Konto). |
 | `SUITE_PARTICIPANT_EMAIL_APPS` | Anbieter | Davon die Tools, die dabei auch die bestätigte E-Mail-Adresse bekommen (ab v0.23.0). Leer = keine. |
-| `SUITE_IDPS` | Empfänger | Tools, deren Konten hier zugelassen sind: Origins kommagetrennt oder JSON `[{"issuer","label","autoProvision","mapAdminRole","participants"}]`. `participants: true` nimmt zusätzlich Teilnehmendenkonten an (ab v0.2.0). |
+| `SUITE_IDPS` | Empfänger | Tools, deren Konten hier zugelassen sind: Origins kommagetrennt oder JSON `[{"issuer","label","autoProvision","mapAdminRole","participants","staff"}]`. `participants: true` nimmt zusätzlich Teilnehmendenkonten an (ab v0.2.0), `staff: false` nimmt keine Verwaltungskonten an (ab v0.24.0, für Konto). |
 | `SUITE_LOGIN_REDIRECT` | Empfänger | Optional: bevorzugter Anbieter, ein Origin aus `SUITE_IDPS`. Die Login-Seite leitet ohne Sitzung direkt dorthin weiter (Regeln unten unter „Ein weiteres Tool anbinden“). Leer = Formular wie bisher. |
 | `TRUST_PROXY_HOPS` | beide | Wie viele Reverse Proxys vor dem Tool stehen (für die IP der Anmelde-Drosselung). **Messen, nicht raten** - siehe unten. |
 

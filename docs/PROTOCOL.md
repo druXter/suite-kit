@@ -78,6 +78,9 @@ rsvp-app und alle Konten im optionalen Tool Konto) gibt es eine eigene Bestätig
   bildet sie **nie** auf ein Verwaltungskonto ab: eigene Tabelle, eigene Sitzung (kurz, z.B.
   24 Stunden - so kommt ein beim Anbieter gelöschtes Konto bald nicht mehr durch). Wird
   `participants` abgeschaltet, gelten bestehende Teilnehmenden-Sitzungen sofort nicht mehr.
+* **Ausnahme rsvp-app als Empfänger:** Dort ist das Teilnehmendenkonto ein vollwertiges eigenes Konto mit Antworten,
+  Push und optionalem Passwort. Es behält deshalb seine 30-Tage-Sitzung, auch wenn die Anmeldung über Konto kam und
+  nachdem die Verbindung dort getrennt wurde.
 
 API: `issueParticipantAssertion`, `verifyParticipantAssertion`, `buildAuthorizeRequestUrl(…, { kind: 'participant' })`,
 `parseAuthorizeRequest(url, trustedApps, participantApps)` (liefert `request.kind`).
@@ -151,12 +154,15 @@ klappt beim nächsten Versuch. Den Ablauf prüfen `test/rotation.test.ts` (hier)
 | `SUITE_TRUSTED_APPS` | Anbieter | Kommagetrennte Origins der Tools, die Bestätigungen empfangen dürfen. |
 | `SUITE_PARTICIPANT_APPS` | Anbieter | Ab v0.2.0: Origins der Tools, die Teilnehmenden-Bestätigungen bekommen. Leer = keine. |
 | `SUITE_PARTICIPANT_EMAIL_APPS` | Anbieter | Ab v0.23.0: Tools aus `SUITE_PARTICIPANT_APPS`, die dabei auch die bestätigte E-Mail-Adresse bekommen. Leer = keine. |
-| `SUITE_IDPS` | Empfänger | Anbieter, deren Logins akzeptiert werden: Origins kommagetrennt oder JSON `[{"issuer","label","autoProvision","mapAdminRole","participants"}]`. |
+| `SUITE_IDPS` | Empfänger | Anbieter, deren Logins akzeptiert werden: Origins kommagetrennt oder JSON `[{"issuer","label","autoProvision","mapAdminRole","participants","staff"}]`. |
 
 `autoProvision` (Standard `true`): erster Login legt automatisch ein lokales Konto
 ohne Passwort an. `mapAdminRole` (Standard `false`): Admins des Anbieters werden auch
 hier Admin, sonst Creator. `participants` (Standard `false`, ab v0.2.0): Teilnehmendenkonten
-dieses Anbieters annehmen. Alle drei nur als JSON-Boolean (seit v0.13.0): `"false"`, `0` oder `null`
+dieses Anbieters annehmen. `staff` (Standard `true`, ab v0.24.0): Verwaltungskonten dieses Anbieters annehmen. Für einen
+Anbieter, bei dem sich jede\*r registrieren kann (Tool Konto), gehört `"staff": false` dazu: kein Knopf und keine
+Verknüpfung in der Verwaltung, und der Empfänger lehnt `mode=login`/`mode=link` und Login-Bestätigungen von ihm ab, auch
+wenn der Anbieter falsch konfiguriert wäre. Alle vier nur als JSON-Boolean (seit v0.13.0): `"false"`, `0` oder `null`
 gelten mit Warnung im Log als `false`, nie als „an“.
 
 ## Sicherheitsregeln, die jede App einhalten muss
@@ -170,6 +176,9 @@ gelten mit Warnung im Log als `false`, nie als „an“.
    nimmt deshalb gar keine fremden Anmeldungen an: `SUITE_IDPS` gibt es dort nicht.
 3. **`state`-Cookie** ist einmalig (nach dem Callback löschen), `HttpOnly`, `Secure`,
    `SameSite=Lax`, kurze Lebensdauer (≈ 10 min).
+   Lädt ein Browser die Callback-Adresse zweimal, fehlt das Cookie beim zweiten Mal: Ist die Person dann schon
+   angemeldet, auf die Startseite leiten statt eine Fehlermeldung zu zeigen - ohne eine Sitzung anzulegen. Im Log
+   fehlendes Cookie und abweichenden `state` unterscheiden.
 4. **Session-Cookies** mit `__Host-`-Präfix (ohne `Domain`): Die Tools laufen auf
    Subdomains derselben Domain, so kann kein Tool einem anderen ein Cookie unterschieben.
 5. Fehlerseiten zeigen dem Nutzer nur "Anmeldung fehlgeschlagen" - der `reason` aus

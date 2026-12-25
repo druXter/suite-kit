@@ -104,11 +104,14 @@ test('parseIdpConfig: Kurzform und JSON mit Standardwerten', () => {
   const warn = console.warn
   console.warn = () => {}
   try {
-    assert.deepEqual(parseIdpConfig('https://rsvp.example.de'), [{ issuer: ISSUER, label: undefined, autoProvision: true, mapAdminRole: false, participants: false }])
+    assert.deepEqual(parseIdpConfig('https://rsvp.example.de'), [{ issuer: ISSUER, label: undefined, autoProvision: true, mapAdminRole: false, participants: false, staff: true }])
     const json = JSON.stringify([{ issuer: ISSUER, label: 'rsvp-app', autoProvision: false, mapAdminRole: true, participants: true }, { issuer: ISSUER }, { issuer: 'http://x.de' }])
-    assert.deepEqual(parseIdpConfig(json), [{ issuer: ISSUER, label: 'rsvp-app', autoProvision: false, mapAdminRole: true, participants: true }])
+    assert.deepEqual(parseIdpConfig(json), [{ issuer: ISSUER, label: 'rsvp-app', autoProvision: false, mapAdminRole: true, participants: true, staff: true }])
     // participants nur bei ausdrücklichem true
     assert.equal(parseIdpConfig(JSON.stringify([{ issuer: ISSUER, participants: 'ja' }]))[0].participants, false)
+    // Nur Teilnehmende: Verwaltungskonten abschaltbar, ein Tippfehler schaltet sie ebenfalls ab (sichere Richtung)
+    assert.equal(parseIdpConfig(JSON.stringify([{ issuer: ISSUER, participants: true, staff: false }]))[0].staff, false)
+    assert.equal(parseIdpConfig(JSON.stringify([{ issuer: ISSUER, staff: 'true' }]))[0].staff, false)
     assert.deepEqual(parseIdpConfig('[kaputt'), [])
     assert.deepEqual(parseIdpConfig(''), [])
   } finally {

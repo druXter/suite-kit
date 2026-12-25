@@ -23,6 +23,12 @@ export type IdpConfig = {
    * Abschalten muss beim Empfänger bestehende Teilnehmenden-Sitzungen sofort unwirksam machen.
    */
   participants: boolean
+  /**
+   * Anmeldung mit Verwaltungskonten dieses Anbieters annehmen (assertion.ts). Standard: ja. `false` für Anbieter, bei
+   * denen sich jede*r registrieren kann (Tool Konto): kein Knopf bei der Verwaltung, keine Verknüpfung dort, und der
+   * Empfänger lehnt eine Login-Bestätigung ab, selbst wenn der Anbieter eine ausstellt.
+   */
+  staff: boolean
 }
 
 /**
@@ -65,7 +71,7 @@ export function parseIdpConfig(value: string | undefined): IdpConfig[] {
   const trimmed = value?.trim()
   if (!trimmed) return []
 
-  let entries: { issuer: string; label?: string; autoProvision?: unknown; mapAdminRole?: unknown; participants?: unknown }[]
+  let entries: { issuer: string; label?: string; autoProvision?: unknown; mapAdminRole?: unknown; participants?: unknown; staff?: unknown }[]
   if (trimmed.startsWith('[')) {
     try {
       const parsed: unknown = JSON.parse(trimmed)
@@ -92,7 +98,8 @@ export function parseIdpConfig(value: string | undefined): IdpConfig[] {
       label: typeof entry.label === 'string' && entry.label ? entry.label.slice(0, 100) : undefined,
       autoProvision: idpFlag(issuer, 'autoProvision', entry.autoProvision, true),
       mapAdminRole: idpFlag(issuer, 'mapAdminRole', entry.mapAdminRole, false),
-      participants: idpFlag(issuer, 'participants', entry.participants, false)
+      participants: idpFlag(issuer, 'participants', entry.participants, false),
+      staff: idpFlag(issuer, 'staff', entry.staff, true)
     })
   }
   return result
