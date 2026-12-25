@@ -89,7 +89,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (Android) + rsvp-app | L | offen |
 | [N18](#n18-android-app-für-den-live-ticker) | Android-App für den Live-Ticker (Mitlesen, Mitteilungen, Widget; später Redaktion) | neu (Android) + ticker | M | offen |
 | [N19](#n19-android-app-für-die-inventur) | Android-App für die Inventur (Scanner, offline erfassen) | neu (Android) + inventur | L | offen |
-| [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 bis 2 fertig) |
+| [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 bis 3 fertig) |
 | [Q1](#q1-einmal-anlegen-überall-verknüpfen) | Einmal anlegen, überall verknüpfen | rsvp-app, zeitplan, schichten (seating später) | M je Paar | umgesetzt (ohne Seating) |
 | [Q2](#q2-mehrsprachigkeit) | Mehrsprachigkeit (mindestens Deutsch/Englisch) | alle Tools | L | zurückgestellt |
 | [Q3](#q3-fotos-der-gäste-über-immich) | Fotos der Gäste über Immich statt eigener App | rsvp-app / zeitplan | S | umgesetzt |
@@ -98,7 +98,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [Q6](#q6-bot-schutz-für-öffentliche-formulare) | Bot-Schutz für öffentliche Formulare (eigener Proof-of-Work) | rsvp-app, seating, schichten, abstimmungstool | S je Tool | umgesetzt |
 | [Q7](#q7-verwaltungs--und-teilnehmendenkonto-verknüpfen) | Verwaltungs- und Teilnehmendenkonto verknüpfen statt zusammenlegen | rsvp-app | S | umgesetzt |
 | [Q8](#q8-auskunft-und-löschung-über-alle-tools) | Auskunft und Löschung zu einer Adresse über alle Tools | alle Tools, scripts | S je Tool | umgesetzt |
-| [Q9](#q9-passkeys-für-verwaltungskonten) | Passkeys für Verwaltungskonten | suite-kit, alle Tools | M | offen |
+| [Q9](#q9-passkeys-für-verwaltungskonten) | Passkeys für Verwaltungskonten | konto | M | umgesetzt (in Konto) |
 | [Q10](#q10-automatische-höhe-eingebetteter-seiten) | Automatische Höhe eingebetteter Suite-Seiten | suite-kit, einbettbare Seiten, startseite | S | umgesetzt |
 | [Q11](#q11-barrierefreiheit-in-den-tests) | Barrierefreiheit automatisch in den E2E-Tests prüfen | alle Tools | S je Tool | umgesetzt |
 | [Q12](#q12-chat-anbindung-für-reihen) | Chat-Anbindung für Reihen (Discord, Signal) | rsvp-app (+ mittwoch-bot) | M | offen |
@@ -1350,7 +1350,10 @@ abgleichen. Hier ist eine native App der PWA am deutlichsten überlegen.
 *Aufgenommen 2026-12-24* nach der Frage des Nutzers, ob die Konten zu sehr an rsvp-app hängen. **Stand: entschieden
 (2026-12-24), Phasen 0 und 1 umgesetzt** (das Tool selbst, Port 3019), Konzept in `konto/docs/KONZEPT.md`. Dann
 Phase 2: rsvp-app, Haushaltsbuch und Abstimmungstool nehmen Konto an, die Gästekonten ziehen um. Umgesetzt und in
-Betrieb seit 2026-12-25 (suite-kit v0.24.0, `konto/scripts/umzug-rsvp.mjs`). Als Nächstes Phase 3.
+Betrieb seit 2026-12-25 (suite-kit v0.24.0, `konto/scripts/umzug-rsvp.mjs`). Phase 3 ebenfalls seit 2026-12-25:
+Verwaltungszugang je Konto, Passkeys (Q9), alle elf Tools nehmen Konto als Anbieter für Verwaltungskonten an, und die
+Tools mit `SUITE_LOGIN_REDIRECT` leiten dorthin statt zu rsvp-app (`konto/scripts/verwaltung-verknuepfen.mjs`). Als
+Nächstes Phase 4 („Zu Mein Konto hinzufügen“), Aufräumen (Phase 5) ab 2027-01-22.
 
 **Problem:** Teilnehmendenkonten gibt es nur in rsvp-app, und die meisten Tools leiten ihre Anmeldung dorthin.
 
@@ -1473,7 +1476,9 @@ Muster einmal in KONVENTIONEN.md festlegen.
 
 ### Q9: Passkeys für Verwaltungskonten
 
-*Aufgenommen 2026-10-30.* **Stand: offen.**
+*Aufgenommen 2026-10-30.* **Stand: umgesetzt am 2026-12-25** im Tool Konto (N20, Phase 3) statt in jedem Tool einzeln:
+Wer sich dort mit Passkey anmeldet, kommt über den Konten-Verbund in jede verknüpfte Verwaltung. Ohne Konto bleibt es
+in den Tools beim Passwort.
 
 **Problem:** Verwaltungskonten melden sich mit Passwort an; Konten mit Admin-Rolle haben bewusst keinen Reset per
 Mail. Ein abgegriffenes Passwort reicht für den Zugang, ein vergessenes sperrt aus.

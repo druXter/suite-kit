@@ -160,10 +160,13 @@ klappt beim nächsten Versuch. Den Ablauf prüfen `test/rotation.test.ts` (hier)
 `autoProvision` (Standard `true`): erster Login legt automatisch ein lokales Konto
 ohne Passwort an. `mapAdminRole` (Standard `false`): Admins des Anbieters werden auch
 hier Admin, sonst Creator. `participants` (Standard `false`, ab v0.2.0): Teilnehmendenkonten
-dieses Anbieters annehmen. `staff` (Standard `true`, ab v0.24.0): Verwaltungskonten dieses Anbieters annehmen. Für einen
-Anbieter, bei dem sich jede\*r registrieren kann (Tool Konto), gehört `"staff": false` dazu: kein Knopf und keine
-Verknüpfung in der Verwaltung, und der Empfänger lehnt `mode=login`/`mode=link` und Login-Bestätigungen von ihm ab, auch
-wenn der Anbieter falsch konfiguriert wäre. Alle vier nur als JSON-Boolean (seit v0.13.0): `"false"`, `0` oder `null`
+dieses Anbieters annehmen. `staff` (Standard `true`, ab v0.24.0): Verwaltungskonten dieses Anbieters annehmen. Mit
+`"staff": false` gilt ein Anbieter nur für Teilnehmende: kein Knopf und keine Verknüpfung in der Verwaltung, und der
+Empfänger lehnt `mode=login`/`mode=link` und Login-Bestätigungen von ihm ab, auch wenn der Anbieter falsch konfiguriert
+wäre. Bei einem Anbieter, bei dem sich jede\*r registrieren kann (Tool Konto), gehört entweder das dazu oder, wenn auch
+Verwaltungskonten darüber gehen sollen, `"autoProvision": false` und `"mapAdminRole": false`: Dann kommt nur hinein, wer
+hier schon ein Konto hat und es verknüpft hat. Konto selbst bestätigt Verwaltungs-Logins nur für Konten mit
+Verwaltungszugang, angemeldet mit Passwort oder Passkey. Alle vier nur als JSON-Boolean (seit v0.13.0): `"false"`, `0` oder `null`
 gelten mit Warnung im Log als `false`, nie als „an“.
 
 ## Sicherheitsregeln, die jede App einhalten muss
