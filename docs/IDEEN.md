@@ -89,7 +89,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (Android) + rsvp-app | L | offen |
 | [N18](#n18-android-app-für-den-live-ticker) | Android-App für den Live-Ticker (Mitlesen, Mitteilungen, Widget; später Redaktion) | neu (Android) + ticker | M | offen |
 | [N19](#n19-android-app-für-die-inventur) | Android-App für die Inventur (Scanner, offline erfassen) | neu (Android) + inventur | L | offen |
-| [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 und 1 fertig) |
+| [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 und 1 fertig, 2 gebaut, Umzug steht aus) |
 | [Q1](#q1-einmal-anlegen-überall-verknüpfen) | Einmal anlegen, überall verknüpfen | rsvp-app, zeitplan, schichten (seating später) | M je Paar | umgesetzt (ohne Seating) |
 | [Q2](#q2-mehrsprachigkeit) | Mehrsprachigkeit (mindestens Deutsch/Englisch) | alle Tools | L | zurückgestellt |
 | [Q3](#q3-fotos-der-gäste-über-immich) | Fotos der Gäste über Immich statt eigener App | rsvp-app / zeitplan | S | umgesetzt |
@@ -1349,7 +1349,8 @@ abgleichen. Hier ist eine native App der PWA am deutlichsten überlegen.
 
 *Aufgenommen 2026-12-24* nach der Frage des Nutzers, ob die Konten zu sehr an rsvp-app hängen. **Stand: entschieden
 (2026-12-24), Phasen 0 und 1 umgesetzt** (das Tool selbst, Port 3019), Konzept in `konto/docs/KONZEPT.md`. Als Nächstes
-Phase 2: rsvp-app, Haushaltsbuch und Abstimmungstool nehmen Konto an, die Gästekonten ziehen um.
+Phase 2: rsvp-app, Haushaltsbuch und Abstimmungstool nehmen Konto an, die Gästekonten ziehen um. Gebaut und deployt am
+2026-12-25 (suite-kit v0.24.0, `konto/scripts/umzug-rsvp.mjs`), in Betrieb nach der Mail an die Gästekonten.
 
 **Problem:** Teilnehmendenkonten gibt es nur in rsvp-app, und die meisten Tools leiten ihre Anmeldung dorthin.
 
