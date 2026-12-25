@@ -103,7 +103,8 @@ etwa der Stand in einer Gruppenkasse). Dafür fragt er jedes Tool, dem die Perso
 * Nur lesen. Die Anfrage ändert nichts, deshalb der feste `nonce`; sie geht nur von Server zu Server.
 
 API: `issueOverviewRequest`, `verifyOverviewRequest`, `buildOverviewResponse`, `parseOverviewResponse`, `fetchOverview`
-(POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 150 kB, `null` bei jedem Fehler).
+(POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 150 kB, `null` bei jedem Fehler). Die Übersicht ist
+freiwillig: Ein Tool ohne diese Route antwortet mit 404, das gilt ab v0.24.1 als leere Liste und nicht als Ausfall.
 
 ## Discovery
 

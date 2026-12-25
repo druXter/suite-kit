@@ -1,11 +1,13 @@
 // test/overview.test.ts
 import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { test } from 'node:test'
 import { b64uDecode } from '../src/base64url.js'
 import { issueLoginAssertion } from '../src/assertion.js'
 import { issueParticipantAssertion } from '../src/participant.js'
 import {
-  buildOverviewResponse, issueOverviewRequest, MAX_OVERVIEW_ITEMS, MAX_OVERVIEW_LINKS, OVERVIEW_REQUEST_TYP, parseOverviewResponse, verifyOverviewRequest
+  buildOverviewResponse, fetchOverview, issueOverviewRequest, MAX_OVERVIEW_ITEMS, MAX_OVERVIEW_LINKS, OVERVIEW_REQUEST_TYP, parseOverviewResponse, verifyOverviewRequest
 } from '../src/overview.js'
 import { generateKeyPair, loadSigner } from '../src/keys.js'
 
@@ -89,4 +91,16 @@ test('buildOverviewResponse mit allen Feldern besteht parseOverviewResponse', ()
   const built = buildOverviewResponse([{ title: 'Schicht', url: `${TOOL}/s/1`, at: '2027-01-15T18:00:00.000Z', todo: true, links }])
   assert.equal(built.items[0].links!.length, MAX_OVERVIEW_LINKS)
   assert.deepEqual(parseOverviewResponse(JSON.parse(JSON.stringify(built)), TOOL), built.items)
+})
+
+test('fetchOverview: 404 heißt „keine Übersicht“ (leer), jeder andere Fehler null (v0.24.1)', async t => {
+  let status = 200
+  const server = createServer((_request, response) => response.writeHead(status).end(JSON.stringify({ version: 1, items: [] })))
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => server.close())
+  const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+  for (const [code, expected] of [[200, []], [404, []], [401, null], [500, null], [502, null]] as const) {
+    status = code
+    assert.deepEqual(await fetchOverview(origin, 'anfrage'), expected, String(code))
+  }
 })

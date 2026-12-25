@@ -170,7 +170,8 @@ export function parseOverviewResponse(value: unknown, toolOrigin: string): Overv
 
 /**
  * Übersicht bei einem Tool abrufen (Anbieter): POST an <toolOrigin>/api/suite/overview, ohne Weiterleitungen, mit
- * Timeout und begrenzter Antwort. null bei jedem Fehler - die Übersicht ist nur eine Zugabe.
+ * Timeout und begrenzter Antwort. null bei jedem Fehler - die Übersicht ist nur eine Zugabe. 404 ist kein Fehler: Das
+ * Tool nimmt Teilnehmendenkonten an, bietet aber keine Übersicht (etwa das Abstimmungstool).
  */
 export async function fetchOverview(toolOrigin: string, request: string, opts: { timeoutMs?: number; maxBytes?: number } = {}): Promise<OverviewItem[] | null> {
   try {
@@ -182,6 +183,7 @@ export async function fetchOverview(toolOrigin: string, request: string, opts: {
       cache: 'no-store',
       signal: AbortSignal.timeout(opts.timeoutMs ?? 3000)
     })
+    if (response.status === 404) return []
     if (!response.ok) return null
     const body = await readLimitedText(response, opts.maxBytes ?? 150_000)
     return body === null ? null : parseOverviewResponse(JSON.parse(body), toolOrigin)
