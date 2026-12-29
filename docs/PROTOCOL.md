@@ -94,7 +94,7 @@ etwa der Stand in einer Gruppenkasse). Dafür fragt er jedes Tool, dem die Perso
   Payload `iss`, `aud`, `sub` (die paarweise Kennung genau dieses Tools), `nonce: "overview"`, `iat`, `exp` (höchstens
   60 Sekunden) - **kein Name, keine E-Mail**. Signiert mit dem Schlüssel des Anbieters; das Tool prüft mit den
   Schlüsseln aus dessen Discovery (kein eigenes Secret je Paar) und nimmt sie nur von Anbietern mit `participants: true`.
-* Antwort: JSON `{ "version": 1, "items": [{ "title", "url", "detail"?, "badge"?, "tone"?, "at"?, "todo"?, "links"? }] }`, höchstens 20 Einträge,
+* Antwort: JSON `{ "version": 1, "items": [{ "title", "url", "detail"?, "badge"?, "tone"?, "at"?, "todo"?, "links"?, "answer"? }] }`, höchstens 20 Einträge,
   `tone` `positive`, `negative` oder `neutral`. Nur Titel, kurze Angaben und Links **ins Tool** (der Anbieter verwirft
   Links auf andere Origins). Kennt das Tool die Kennung nicht: leere Liste, kein Fehler.
 * Seit v0.23.0, alle optional: `at` (Zeitpunkt, ISO 8601 **mit Zeitzone**), `todo: true` (die Person muss noch etwas tun)
@@ -105,6 +105,31 @@ etwa der Stand in einer Gruppenkasse). Dafür fragt er jedes Tool, dem die Perso
 API: `issueOverviewRequest`, `verifyOverviewRequest`, `buildOverviewResponse`, `parseOverviewResponse`, `fetchOverview`
 (POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 150 kB, `null` bei jedem Fehler). Die Übersicht ist
 freiwillig: Ein Tool ohne diese Route antwortet mit 404, das gilt ab v0.24.1 als leere Liste und nicht als Ausfall.
+
+## Antworten für Teilnehmende (ab v0.25.0)
+
+Der Anbieter kann einen Eintrag der Übersicht auch beantworten, etwa die Zusage zu einem Termin aus der Android-App (Idee
+N17). Das Tool beschreibt sein Formular selbst, Anbieter und App kennen nur die Feldarten. Ein Tool, das mitmacht, setzt in
+der Übersicht `answer` (Kennung des Eintrags, `[A-Za-z0-9_-]`, höchstens 64 Zeichen) und bietet `POST <Tool>/api/suite/answer`:
+
+* Anfrage: Header `{"alg":"EdDSA","typ":"suite-answer-request+v1","kid":"…"}`, Payload wie bei der Übersicht mit
+  `nonce: "answer"`, dazu `item`, `action` (`form` oder `submit`) und bei `submit` die Angaben in `values`, mit signiert.
+  Kein Name, keine E-Mail, höchstens 60 Sekunden gültig und 60 kB lang.
+* `form` liefert `{ "version": 1, "title", "detail"?, "at"?, "url", "submitLabel", "fields": […] }`, `submit` liefert
+  `{ "version": 1, "ok": true, "title", "detail"?, "link"? }` oder `{ "version": 1, "ok": false, "error" }`, wenn die Person
+  etwas ändern muss. Unbekannte Person oder Eintrag: 404.
+* **Feldarten:** `info` (nur Text), `text`, `choice` (eins), `checks` (mehrere), `datetime` (Ortszeit in Berlin) und `group`
+  (Zeilen mit eigenen Feldern, etwa Begleitungen, nicht verschachtelt). `when` macht ein Feld von einer anderen Auswahl
+  derselben Ebene abhängig. `required`, `maxLength`, `disabled` wie in HTML.
+* Der Anbieter nimmt ein Formular **ganz oder gar nicht**: Eine unbekannte Feldart macht es ungültig, sonst fehlte unbemerkt
+  eine Frage. Neue Feldarten deshalb erst in Anbieter und App ausliefern, dann im Tool nutzen.
+* **Das Tool prüft alles selbst und jedes Mal neu:** ob die Person den Eintrag sehen und beantworten darf, und die Angaben mit
+  `checkAnswer` gegen das aktuelle Formular. Auf den Anbieter verlässt es sich nur dafür, wer fragt.
+* Der Anbieter speichert und protokolliert Formulare und Angaben nicht. Sie können Gesundheitsdaten enthalten (Allergien).
+* Wiederholung: Der `nonce` ist fest. Dieselbe Antwort ließe sich binnen 60 Sekunden noch einmal setzen, eine andere nicht.
+
+API: `issueAnswerRequest`, `verifyAnswerRequest`, `checkAnswer`, `parseAnswerForm`, `parseAnswerResult`, `fetchAnswerForm` (5 s),
+`submitAnswer` (20 s, das Tool verschickt vorher oft Mails). Bei `failed` nach `submit` kann die Antwort angekommen sein.
 
 ## Discovery
 

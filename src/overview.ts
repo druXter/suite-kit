@@ -1,5 +1,6 @@
 // src/overview.ts
 import { lifetime, requireClaim, signCompact, verifySigned, type VerifyFailure } from './assertion.js'
+import { isAnswerId } from './answer.js'
 import type { Signer } from './keys.js'
 import { singleLine } from '../web/text.js'
 import { readLimitedText } from '../web/body.js'
@@ -16,7 +17,8 @@ import { readLimitedText } from '../web/body.js'
  * - Antwort: JSON { version: 1, items: [...] } mit höchstens MAX_OVERVIEW_ITEMS Einträgen - nur Titel, kurze Angaben
  *   und Links ins Tool, keine Personen. Kennt das Tool die Person nicht: leere Liste. Links nur auf den Origin des
  *   Tools (parseOverviewResponse verwirft alles andere). Seit v0.23.0 optional: `at` (Zeitpunkt, für „Als Nächstes“),
- *   `todo` (die Person muss noch etwas tun) und `links` (weitere Knöpfe). Ältere Anbieter übergehen sie.
+ *   `todo` (die Person muss noch etwas tun) und `links` (weitere Knöpfe), seit v0.25.0 `answer` (answer.ts). Ältere
+ *   Anbieter übergehen sie.
  *
  * Endpunkt beim Tool: POST /api/suite/overview, Body = Anfrage (text/plain).
  */
@@ -42,6 +44,8 @@ export type OverviewItem = {
   todo?: true
   /** Weitere Knöpfe, höchstens MAX_OVERVIEW_LINKS. */
   links?: OverviewLink[]
+  /** Der Eintrag lässt sich über den Anbieter beantworten (answer.ts): seine Kennung beim Tool. */
+  answer?: string
 }
 export type OverviewResponse = { version: 1; items: OverviewItem[] }
 
@@ -128,7 +132,8 @@ export function buildOverviewResponse(items: OverviewItem[]): OverviewResponse {
         ...(item.tone ? { tone: item.tone } : {}),
         ...(at ? { at } : {}),
         ...(item.todo ? { todo: true as const } : {}),
-        ...(links.length ? { links } : {})
+        ...(links.length ? { links } : {}),
+        ...(isAnswerId(item.answer) ? { answer: item.answer } : {})
       }
     }).filter(item => item.title)
   }
@@ -162,7 +167,8 @@ export function parseOverviewResponse(value: unknown, toolOrigin: string): Overv
       ...(tone ? { tone } : {}),
       ...(at ? { at } : {}),
       ...(entry.todo === true ? { todo: true as const } : {}),
-      ...(links.length ? { links } : {})
+      ...(links.length ? { links } : {}),
+      ...(isAnswerId(entry.answer) ? { answer: entry.answer } : {})
     })
   }
   return parsed
