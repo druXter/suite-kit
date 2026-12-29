@@ -19,6 +19,9 @@ import { readLimitedText } from '../web/body.js'
  *   Tools (parseOverviewResponse verwirft alles andere). Seit v0.23.0 optional: `at` (Zeitpunkt, für „Als Nächstes“),
  *   `todo` (die Person muss noch etwas tun) und `links` (weitere Knöpfe), seit v0.25.0 `answer` (answer.ts). Ältere
  *   Anbieter übergehen sie.
+ * - Einzelheiten (seit v0.26.0): Fragt der Anbieter mit `details: true`, legt das Tool `more` dazu (Ort, Ende, Beschreibung,
+ *   eigene Angaben, Einlass-Code), etwa für die Terminseite der Android-App. Nur auf Anfrage, weil mehr über die Person
+ *   darin steht. Ältere Tools übergehen den Wunsch, ältere Anbieter fragen nicht danach.
  *
  * Endpunkt beim Tool: POST /api/suite/overview, Body = Anfrage (text/plain).
  */
@@ -28,10 +31,25 @@ export const OVERVIEW_NONCE = 'overview'
 export const OVERVIEW_PATH = '/api/suite/overview'
 export const MAX_OVERVIEW_ITEMS = 20
 export const MAX_OVERVIEW_LINKS = 6
-export const OVERVIEW_LIMITS = { title: 120, detail: 200, badge: 40, url: 500, label: 60 } as const
+export const MAX_OVERVIEW_FACTS = 10
+export const OVERVIEW_LIMITS = { title: 120, detail: 200, badge: 40, url: 500, label: 60, place: 200, about: 1500, fact: 200, code: 300 } as const
 
 export type OverviewTone = 'positive' | 'negative' | 'neutral'
 export type OverviewLink = { label: string; url: string }
+export type OverviewFact = { label: string; value: string }
+/** Einzelheiten zu einem Eintrag, nur auf Anfrage (`details`). Alles optional. */
+export type OverviewDetails = {
+  /** Ende (ISO 8601 mit Zeitzone) */
+  end?: string
+  /** Ort oder Adresse, als Text für eine Karten-App */
+  place?: string
+  /** Beschreibung, Zeilenumbrüche bleiben */
+  about?: string
+  /** Eigene Angaben der Person, z.B. „Essenswunsch: Vegan“, höchstens MAX_OVERVIEW_FACTS. Nichts über andere, keine Allergien. */
+  facts?: OverviewFact[]
+  /** Einlass-Code: Inhalt des QR-Codes, den die Person vorzeigt. Der Anbieter öffnet ihn nie. */
+  pass?: { code: string; hint?: string }
+}
 export type OverviewItem = {
   title: string
   url: string
@@ -46,15 +64,20 @@ export type OverviewItem = {
   links?: OverviewLink[]
   /** Der Eintrag lässt sich über den Anbieter beantworten (answer.ts): seine Kennung beim Tool. */
   answer?: string
+  more?: OverviewDetails
 }
 export type OverviewResponse = { version: 1; items: OverviewItem[] }
 
-export type OverviewClaims = { iss: string; aud: string; sub: string; iat: number; exp: number }
+export type OverviewClaims = {
+  iss: string; aud: string; sub: string; iat: number; exp: number
+  /** Der Anbieter möchte auch `more` */
+  details?: true
+}
 
 /** Anfrage ausstellen (Anbieter). */
 export function issueOverviewRequest(
   signer: Signer,
-  input: { issuer: string; audience: string; subject: string },
+  input: { issuer: string; audience: string; subject: string; details?: boolean },
   opts: { ttlSeconds?: number; now?: number } = {}
 ): string {
   return signCompact(signer, OVERVIEW_REQUEST_TYP, {
@@ -62,6 +85,7 @@ export function issueOverviewRequest(
     aud: requireClaim(input.audience, 'aud'),
     sub: requireClaim(input.subject, 'sub'),
     nonce: OVERVIEW_NONCE,
+    ...(input.details ? { details: true } : {}),
     ...lifetime({ ttlSeconds: Math.min(opts.ttlSeconds ?? 60, 60), now: opts.now })
   })
 }
@@ -78,13 +102,20 @@ export function verifyOverviewRequest(
   )
   if (!result.ok) return result
   const { iss, aud, sub } = result.payload as Record<string, string>
-  return { ok: true, claims: { iss, aud, sub, iat: result.iat, exp: result.exp } }
+  return { ok: true, claims: { iss, aud, sub, iat: result.iat, exp: result.exp, ...(result.payload.details === true ? { details: true as const } : {}) } }
 }
 
 function text(value: unknown, max: number): string | null {
   if (typeof value !== 'string') return null
   const line = singleLine(value)
   return line ? line.slice(0, max) : null
+}
+
+/** Wie `text`, aber mit Zeilenumbrüchen (höchstens zwei am Stück). */
+function paragraph(value: unknown, max: number): string | null {
+  if (typeof value !== 'string') return null
+  const lines = value.replace(/\r\n?|[\u0085\u2028\u2029]/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ')
+  return lines.replace(/\n{3,}/g, '\n\n').trim().slice(0, max).trim() || null
 }
 
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})$/
@@ -117,6 +148,32 @@ function linkList(value: unknown, url: (value: unknown) => string | null): Overv
   })
 }
 
+/** Für beide Seiten gleich: kürzt und lässt Ungültiges weg. null, wenn nichts übrig bleibt. */
+function detailsOf(value: unknown): OverviewDetails | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null
+  const raw = value as Record<string, unknown>
+  const end = isoTime(raw.end)
+  const place = text(raw.place, OVERVIEW_LIMITS.place)
+  const about = paragraph(raw.about, OVERVIEW_LIMITS.about)
+  const facts = (Array.isArray(raw.facts) ? raw.facts : []).slice(0, MAX_OVERVIEW_FACTS).flatMap((fact: unknown) => {
+    const { label, value } = (fact ?? {}) as Record<string, unknown>
+    const [name, content] = [text(label, OVERVIEW_LIMITS.label), text(value, OVERVIEW_LIMITS.fact)]
+    return name && content ? [{ label: name, value: content }] : []
+  })
+  const { code, hint } = (raw.pass ?? {}) as Record<string, unknown>
+  // Nie kürzen: Ein halber Code öffnet keine Tür.
+  const passCode = typeof code === 'string' && code.length <= OVERVIEW_LIMITS.code && code === text(code, OVERVIEW_LIMITS.code) ? code : null
+  const passHint = text(hint, OVERVIEW_LIMITS.fact)
+  const details: OverviewDetails = {
+    ...(end ? { end } : {}),
+    ...(place ? { place } : {}),
+    ...(about ? { about } : {}),
+    ...(facts.length ? { facts } : {}),
+    ...(passCode ? { pass: { code: passCode, ...(passHint ? { hint: passHint } : {}) } } : {})
+  }
+  return Object.keys(details).length ? details : null
+}
+
 /** Antwort bauen (Tool): kürzt und begrenzt, damit sie die Prüfung beim Anbieter sicher besteht. */
 export function buildOverviewResponse(items: OverviewItem[]): OverviewResponse {
   return {
@@ -124,6 +181,7 @@ export function buildOverviewResponse(items: OverviewItem[]): OverviewResponse {
     items: items.slice(0, MAX_OVERVIEW_ITEMS).map(item => {
       const at = isoTime(item.at)
       const links = linkList(item.links, url => (typeof url === 'string' ? url : null))
+      const more = detailsOf(item.more)
       return {
         title: text(item.title, OVERVIEW_LIMITS.title) ?? '',
         url: item.url,
@@ -133,7 +191,8 @@ export function buildOverviewResponse(items: OverviewItem[]): OverviewResponse {
         ...(at ? { at } : {}),
         ...(item.todo ? { todo: true as const } : {}),
         ...(links.length ? { links } : {}),
-        ...(isAnswerId(item.answer) ? { answer: item.answer } : {})
+        ...(isAnswerId(item.answer) ? { answer: item.answer } : {}),
+        ...(more ? { more } : {})
       }
     }).filter(item => item.title)
   }
@@ -159,6 +218,7 @@ export function parseOverviewResponse(value: unknown, toolOrigin: string): Overv
     const tone = entry.tone === 'positive' || entry.tone === 'negative' || entry.tone === 'neutral' ? entry.tone : undefined
     const at = isoTime(entry.at)
     const links = linkList(entry.links, link => toolUrl(link, toolOrigin))
+    const more = detailsOf(entry.more)
     parsed.push({
       title,
       url,
@@ -168,7 +228,8 @@ export function parseOverviewResponse(value: unknown, toolOrigin: string): Overv
       ...(at ? { at } : {}),
       ...(entry.todo === true ? { todo: true as const } : {}),
       ...(links.length ? { links } : {}),
-      ...(isAnswerId(entry.answer) ? { answer: entry.answer } : {})
+      ...(isAnswerId(entry.answer) ? { answer: entry.answer } : {}),
+      ...(more ? { more } : {})
     })
   }
   return parsed
@@ -191,7 +252,7 @@ export async function fetchOverview(toolOrigin: string, request: string, opts: {
     })
     if (response.status === 404) return []
     if (!response.ok) return null
-    const body = await readLimitedText(response, opts.maxBytes ?? 150_000)
+    const body = await readLimitedText(response, opts.maxBytes ?? 300_000)
     return body === null ? null : parseOverviewResponse(JSON.parse(body), toolOrigin)
   } catch {
     return null

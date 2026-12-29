@@ -104,3 +104,34 @@ test('fetchOverview: 404 heißt „keine Übersicht“ (leer), jeder andere Fehl
     assert.deepEqual(await fetchOverview(origin, 'anfrage'), expected, String(code))
   }
 })
+
+test('Einzelheiten: nur auf Wunsch gefragt, auf beiden Seiten begrenzt', () => {
+  const ask = (details?: boolean) => verifyOverviewRequest(issueOverviewRequest(signer, { issuer: ISSUER, audience: TOOL, subject: 's', details }, { now: NOW }), expect())
+  assert.deepEqual([ask(), ask(false), ask(true)].map(r => r.ok && r.claims.details), [undefined, undefined, true])
+
+  const item = { title: 'Fest', url: `${TOOL}/fest` }
+  const good = {
+    end: '2027-01-01T02:00:00.000Z', place: 'Hütte, Waldweg 1', about: 'Zeile 1\n\nZeile 2', facts: [{ label: 'Essenswunsch', value: 'Vegan' }],
+    pass: { code: `${TOOL}/admin/checkin/abc`, hint: 'Gilt für 2 Personen' }
+  }
+  const both = (more: unknown) => [
+    parseOverviewResponse({ version: 1, items: [{ ...item, more }] }, TOOL)![0].more,
+    buildOverviewResponse([{ ...item, more: more as typeof good }]).items[0].more
+  ]
+  for (const more of both(good)) assert.deepEqual(more, good)
+  for (const bad of [undefined, null, 'x', [], {}, { end: 'morgen', place: ' ', about: '\n', facts: 'x', pass: null }, { facts: [null, 1, { label: 'x' }], pass: { code: 1 } }]) {
+    for (const more of both(bad)) assert.equal(more, undefined)
+  }
+  for (const more of both({
+    place: 'a\nb', about: `eins\r\n\n\n\n\tzwei\u0000${'x'.repeat(2000)}`,
+    facts: Array.from({ length: 15 }, (_, i) => ({ label: `F${i}`, value: 'y'.repeat(300) })), pass: { code: 'z'.repeat(301), hint: 'h' }
+  })) {
+    assert.equal(more!.place, 'a b')
+    assert.ok(more!.about!.startsWith('eins\n\n') && more!.about!.length <= 1500)
+    assert.equal(more!.facts!.length, 10)
+    assert.equal(more!.facts![0].value.length, 200)
+    // Ein gekürzter oder veränderter Code wäre wertlos
+    assert.equal(more!.pass, undefined)
+  }
+  for (const code of ['a\nb', ' a', '']) for (const more of both({ pass: { code } })) assert.equal(more, undefined)
+})

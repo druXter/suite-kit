@@ -100,11 +100,19 @@ etwa der Stand in einer Gruppenkasse). Dafür fragt er jedes Tool, dem die Perso
 * Seit v0.23.0, alle optional: `at` (Zeitpunkt, ISO 8601 **mit Zeitzone**), `todo: true` (die Person muss noch etwas tun)
   und `links` (bis zu 6 weitere Knöpfe `{ "label", "url" }`, ebenfalls nur ins Tool). Ältere Anbieter übergehen die
   Felder. Ungültige Werte lassen nur das Feld wegfallen, nicht den Eintrag.
+* **Einzelheiten (ab v0.26.0):** Steht in der Anfrage `details: true`, legt das Tool je Eintrag `more` dazu, alles optional: `end`
+  (Ende, wie `at`), `place` (Ort als Text), `about` (Beschreibung, höchstens 1500 Zeichen), `facts` (bis zu 10 eigene Angaben
+  `{ "label", "value" }`) und `pass` (`{ "code", "hint"? }`, Inhalt des QR-Codes für den Einlass). Der Anbieter fragt nur danach,
+  wo er es zeigt (Terminseite der Android-App), und speichert es nicht. In `facts` stehen **keine anderen Personen und keine
+  Gesundheitsdaten** wie Allergien, denn die App legt die Übersicht auf dem Gerät ab. Ältere Tools übergehen den Wunsch.
 * Nur lesen. Die Anfrage ändert nichts, deshalb der feste `nonce`; sie geht nur von Server zu Server.
 
 API: `issueOverviewRequest`, `verifyOverviewRequest`, `buildOverviewResponse`, `parseOverviewResponse`, `fetchOverview`
-(POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 150 kB, `null` bei jedem Fehler). Die Übersicht ist
+(POST ohne Weiterleitungen, 3 s Timeout, Antwort höchstens 300 kB, `null` bei jedem Fehler). Die Übersicht ist
 freiwillig: Ein Tool ohne diese Route antwortet mit 404, das gilt ab v0.24.1 als leere Liste und nicht als Ausfall.
+
+**Links öffnen:** Ein Tool für Teilnehmende nimmt unter `/api/suite/login?mode=participant&idp=<Anbieter>&next=<Pfad>` jeden Pfad im
+eigenen Tool an und meldet die Person auf dem Weg dorthin an. Darauf verlässt sich Konto, wenn seine App einen Link im Browser öffnet.
 
 ## Antworten für Teilnehmende (ab v0.25.0)
 
