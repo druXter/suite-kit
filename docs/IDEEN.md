@@ -86,7 +86,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N14](#n14-haushaltsbuch) | Neues Tool: Haushaltsbuch (Buchungen offline, Kontoauszug-Abgleich, Forderungen mit GiroCode, Depot, haushaltsbuch.ramonroeser.de) | neu (haushaltsbuch) | L | umgesetzt |
 | [N15](#n15-fints-im-haushaltsbuch) | FinTS-Abruf im Haushaltsbuch (Umsätze direkt von der Bank) | haushaltsbuch | M–L | offen (wartet auf Registrierung) |
 | [N16](#n16-live-ticker) | Neues Tool: Live-Ticker (Team schreibt, Zeitplan, Abstimmungstool und rsvp-app melden automatisch) | neu (ticker) + zeitplan, abstimmungstool, rsvp-app | L | umgesetzt (Phasen 1–5: Quellen Zeitplan, Abstimmungstool, rsvp-app; Push, Feed, Startseite-Block) |
-| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1.2 fertig) |
+| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1.3 fertig) |
 | [N18](#n18-android-app-für-den-live-ticker) | Android-App für den Live-Ticker (Mitlesen, Mitteilungen, Widget; später Redaktion) | neu (Android) + ticker | M | offen |
 | [N19](#n19-android-app-für-die-inventur) | Android-App für die Inventur (Scanner, offline erfassen) | neu (Android) + inventur | L | offen |
 | [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 bis 3 fertig) |
@@ -1318,7 +1318,7 @@ bleiben N2.
 
 ### N17: Android-App für Gästekonten
 
-*Besprochen 2026-12-19 (der Nutzer wünscht sie sich „bald“), aufgenommen 2026-12-24.* **Stand (2026-12-29): in Arbeit, Version 1.2 fertig**, Repo `konto-android`, Versionen 1.0 und 1.1 vom Nutzer
+*Besprochen 2026-12-19 (der Nutzer wünscht sie sich „bald“), aufgenommen 2026-12-24.* **Stand (2026-12-29): in Arbeit, Version 1.3 fertig**, Repo `konto-android`, Versionen 1.0 und 1.1 vom Nutzer
 auf dem eigenen Handy geprüft (Anmeldung, Übersicht, Widget, Mitteilungen). Baut auf Konto (N20) statt auf rsvp-app: Anmeldung im System-Browser mit PKCE, Token je Gerät für
 Übersicht und, mit Zustimmung, Antworten (`konto/README.md`, Abschnitt „Android-App“). Enthalten sind Übersicht mit Tool-Knöpfen (auch ohne Netz), Widget und
 Mitteilungen aus regelmäßigem Abruf ohne Google-Dienste. Seit 1.1 beantwortet man Termine direkt in der App: rsvp-app beschreibt das
@@ -1335,7 +1335,10 @@ Tool-Knöpfe und Übersicht über die API, Mitteilungen an die App (heute Web Pu
 
 **Version 1.2 (2026-12-29):** Seite je Termin mit Einlass-Code (auch ohne Netz), Karte, Kalender und eigener Antwort. Einzelheiten kommen
 über `more` im Übersichts-Protokoll (suite-kit v0.26.0), bisher nur aus rsvp-app. Links in den Browser melden dort per Einmal-Link an.
-Geplant für 1.3: Hinweis auf neue Versionen mit Download-Seite, Mitteilungen einstellen.
+
+**Version 1.3 (2026-12-29):** Download-Seite in Konto (`/app`), Hinweis auf neue Versionen in der App, Mitteilungen nach Art und Vorlauf
+wählbar. Offen: Google verlangt für Apps außerhalb des Play Store künftig eine Registrierung des Entwicklerkontos, in Europa
+voraussichtlich ab 2027. Vorher klären, ob das kostenlose Konto für bis zu 20 Geräte reicht.
 
 ### N18: Android-App für den Live-Ticker
 
