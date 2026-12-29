@@ -66,7 +66,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [L45](#l45-live-standort-im-ticker) | Live-Standort im Ticker (Kasten mit letzter Position, z.B. per OwnTracks) | ticker | M | offen |
 | [L46](#l46-mehrere-kalender-in-termine) | Mehrere Kalenderverbindungen in Termine, auch SOGo (Uni) und andere CalDAV-Server | termine | M | umgesetzt |
 | [L47](#l47-ticker-nur-für-gäste-mit-zusage) | Ticker nur für Gäste mit Zusage (Sprung aus rsvp-app, z.B. interne Ticker) | ticker, rsvp-app | S–M | offen |
-| [L48](#l48-mein-konto-in-schichten) | „Mein Konto“ in Schichten: „Meine Schichten“ in der Übersicht, Eintragen ohne Mail-Bestätigung | schichten, rsvp-app | M | offen |
+| [L48](#l48-mein-konto-in-schichten) | „Mein Konto“ in Schichten: „Meine Schichten“ in der Übersicht, Eintragen ohne Mail-Bestätigung | schichten, konto | M | umgesetzt |
 | [L49](#l49-startseite-für-bestimmte-konten) | Startseite für bestimmte Konten freigeben, unabhängig von einer Zusage | startseite (+ rsvp-app) | M | offen |
 | [L50](#l50-interne-buchungen-in-termine) | Interne Buchungen in Termine nur für bestimmte Konten | termine (+ rsvp-app) | M | zurückgestellt |
 | [L51](#l51-spontane-fragerunden) | Spontane Fragerunden: Runde duplizieren, Fragen aus Text und von der KI, Ton, Team-Modus | abstimmungstool | M | umgesetzt |
@@ -1032,7 +1032,12 @@ Zusage. Interne Ticker für ein festes Team gibt es schon („nur das Team“). 
 
 ### L48: „Mein Konto“ in Schichten
 
-*Aufgenommen 2026-12-22 auf Wunsch des Nutzers.* **Stand: offen.**
+*Aufgenommen 2026-12-22 auf Wunsch des Nutzers.* **Stand: umgesetzt** (2026-12-29).
+
+**Umgesetzt:** Anbieter ist das Tool Konto statt rsvp-app. Eintragen ohne Bestätigungsmail, bestehende Eintragungen werden über den
+persönlichen Link verbunden (nie über die Adresse), jede Schicht steht einzeln mit Zeit und Ort in „Mein Konto“ und in der
+Android-App. Zur offenen Frage: Konto gibt die bestätigte Adresse mit Zustimmung weiter (`SUITE_PARTICIPANT_EMAIL_APPS`).
+Einzelheiten im README von Schichten.
 
 **Ausgangslage:** Helfer\*innen kommen heute nur über den Link der Schichtplanung (Name, E-Mail, Bestätigung per
 Mail) und verwalten ihre Schichten über einen persönlichen Link aus der Mail.
