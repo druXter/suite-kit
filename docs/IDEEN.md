@@ -1318,7 +1318,7 @@ bleiben N2.
 
 ### N17: Android-App für Gästekonten
 
-*Besprochen 2026-12-19 (der Nutzer wünscht sie sich „bald“), aufgenommen 2026-12-24.* **Stand (2026-12-29): in Arbeit, Version 1.1 fertig**, Repo `konto-android`, Version 1.0 vom Nutzer
+*Besprochen 2026-12-19 (der Nutzer wünscht sie sich „bald“), aufgenommen 2026-12-24.* **Stand (2026-12-29): in Arbeit, Version 1.2 fertig**, Repo `konto-android`, Versionen 1.0 und 1.1 vom Nutzer
 auf dem eigenen Handy geprüft (Anmeldung, Übersicht, Widget, Mitteilungen). Baut auf Konto (N20) statt auf rsvp-app: Anmeldung im System-Browser mit PKCE, Token je Gerät für
 Übersicht und, mit Zustimmung, Antworten (`konto/README.md`, Abschnitt „Android-App“). Enthalten sind Übersicht mit Tool-Knöpfen (auch ohne Netz), Widget und
 Mitteilungen aus regelmäßigem Abruf ohne Google-Dienste. Seit 1.1 beantwortet man Termine direkt in der App: rsvp-app beschreibt das
