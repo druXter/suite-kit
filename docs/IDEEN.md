@@ -86,7 +86,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N14](#n14-haushaltsbuch) | Neues Tool: Haushaltsbuch (Buchungen offline, Kontoauszug-Abgleich, Forderungen mit GiroCode, Depot, haushaltsbuch.ramonroeser.de) | neu (haushaltsbuch) | L | umgesetzt |
 | [N15](#n15-fints-im-haushaltsbuch) | FinTS-Abruf im Haushaltsbuch (Umsätze direkt von der Bank) | haushaltsbuch | M–L | offen (wartet auf Registrierung) |
 | [N16](#n16-live-ticker) | Neues Tool: Live-Ticker (Team schreibt, Zeitplan, Abstimmungstool und rsvp-app melden automatisch) | neu (ticker) + zeitplan, abstimmungstool, rsvp-app | L | umgesetzt (Phasen 1–5: Quellen Zeitplan, Abstimmungstool, rsvp-app; Push, Feed, Startseite-Block) |
-| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1 fertig) |
+| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1.1 fertig) |
 | [N18](#n18-android-app-für-den-live-ticker) | Android-App für den Live-Ticker (Mitlesen, Mitteilungen, Widget; später Redaktion) | neu (Android) + ticker | M | offen |
 | [N19](#n19-android-app-für-die-inventur) | Android-App für die Inventur (Scanner, offline erfassen) | neu (Android) + inventur | L | offen |
 | [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 bis 3 fertig) |
@@ -1318,11 +1318,11 @@ bleiben N2.
 
 ### N17: Android-App für Gästekonten
 
-*Besprochen 2026-12-19 (der Nutzer wünscht sie sich „bald“), aufgenommen 2026-12-24.* **Stand (2026-12-29): in Arbeit, Version 1 fertig**, Repo `konto-android`, vom Nutzer
-auf dem eigenen Handy geprüft (Anmeldung, Übersicht, Widget, Mitteilungen). Baut auf Konto (N20) statt auf rsvp-app: Anmeldung im System-Browser mit PKCE, Token je Gerät nur für die
-Übersicht (`konto/README.md`, Abschnitt „Android-App“). Enthalten sind Übersicht mit Tool-Knöpfen (auch ohne Netz), Widget und
-Mitteilungen aus regelmäßigem Abruf ohne Google-Dienste. Zu- und Absagen öffnen vorerst rsvp-app im Browser; direkt in der App
-wäre der nächste Schritt. Der ursprüngliche Plan:
+*Besprochen 2026-12-19 (der Nutzer wünscht sie sich „bald“), aufgenommen 2026-12-24.* **Stand (2026-12-29): in Arbeit, Version 1.1 fertig**, Repo `konto-android`, Version 1.0 vom Nutzer
+auf dem eigenen Handy geprüft (Anmeldung, Übersicht, Widget, Mitteilungen). Baut auf Konto (N20) statt auf rsvp-app: Anmeldung im System-Browser mit PKCE, Token je Gerät für
+Übersicht und, mit Zustimmung, Antworten (`konto/README.md`, Abschnitt „Android-App“). Enthalten sind Übersicht mit Tool-Knöpfen (auch ohne Netz), Widget und
+Mitteilungen aus regelmäßigem Abruf ohne Google-Dienste. Seit 1.1 beantwortet man Termine direkt in der App: rsvp-app beschreibt das
+Formular als Daten (`docs/PROTOCOL.md`, „Antworten für Teilnehmende“), im Browser bleiben der Einladungsmodus und das Bezahlen. Der ursprüngliche Plan:
 
 **Idee:** Eine App (Kotlin, Jetpack Compose) für Freund\*innen mit „Mein Konto“ aus rsvp-app: kommende Termine, Zu- und
 Absage, die verknüpften Tools je Termin und „Aus anderen Tools“ (Q15), dazu Mitteilungen und ein Widget „nächster
