@@ -86,7 +86,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N14](#n14-haushaltsbuch) | Neues Tool: Haushaltsbuch (Buchungen offline, Kontoauszug-Abgleich, Forderungen mit GiroCode, Depot, haushaltsbuch.ramonroeser.de) | neu (haushaltsbuch) | L | umgesetzt |
 | [N15](#n15-fints-im-haushaltsbuch) | FinTS-Abruf im Haushaltsbuch (Umsätze direkt von der Bank) | haushaltsbuch | M–L | offen (wartet auf Registrierung) |
 | [N16](#n16-live-ticker) | Neues Tool: Live-Ticker (Team schreibt, Zeitplan, Abstimmungstool und rsvp-app melden automatisch) | neu (ticker) + zeitplan, abstimmungstool, rsvp-app | L | umgesetzt (Phasen 1–5: Quellen Zeitplan, Abstimmungstool, rsvp-app; Push, Feed, Startseite-Block) |
-| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1.1 fertig) |
+| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1.2 fertig) |
 | [N18](#n18-android-app-für-den-live-ticker) | Android-App für den Live-Ticker (Mitlesen, Mitteilungen, Widget; später Redaktion) | neu (Android) + ticker | M | offen |
 | [N19](#n19-android-app-für-die-inventur) | Android-App für die Inventur (Scanner, offline erfassen) | neu (Android) + inventur | L | offen |
 | [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 bis 3 fertig) |
@@ -1332,6 +1332,10 @@ Termin“. Die Tools selbst öffnen sich im Browser.
 
 **Fehlt:** Anmeldung aus der App (heute erzeugt man das Token von Hand auf der Webseite), Termine außerhalb von Reihen,
 Tool-Knöpfe und Übersicht über die API, Mitteilungen an die App (heute Web Push).
+
+**Version 1.2 (2026-12-29):** Seite je Termin mit Einlass-Code (auch ohne Netz), Karte, Kalender und eigener Antwort. Einzelheiten kommen
+über `more` im Übersichts-Protokoll (suite-kit v0.26.0), bisher nur aus rsvp-app. Links in den Browser melden dort per Einmal-Link an.
+Geplant für 1.3: Hinweis auf neue Versionen mit Download-Seite, Mitteilungen einstellen.
 
 ### N18: Android-App für den Live-Ticker
 
