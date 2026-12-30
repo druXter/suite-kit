@@ -94,7 +94,7 @@ etwa der Stand in einer Gruppenkasse). Dafür fragt er jedes Tool, dem die Perso
   Payload `iss`, `aud`, `sub` (die paarweise Kennung genau dieses Tools), `nonce: "overview"`, `iat`, `exp` (höchstens
   60 Sekunden) - **kein Name, keine E-Mail**. Signiert mit dem Schlüssel des Anbieters; das Tool prüft mit den
   Schlüsseln aus dessen Discovery (kein eigenes Secret je Paar) und nimmt sie nur von Anbietern mit `participants: true`.
-* Antwort: JSON `{ "version": 1, "items": [{ "title", "url", "detail"?, "badge"?, "tone"?, "at"?, "todo"?, "links"?, "answer"? }] }`, höchstens 20 Einträge,
+* Antwort: JSON `{ "version": 1, "items": [{ "title", "url", "detail"?, "badge"?, "tone"?, "at"?, "todo"?, "links"?, "answer"?, "guests"? }] }`, höchstens 20 Einträge,
   `tone` `positive`, `negative` oder `neutral`. Nur Titel, kurze Angaben und Links **ins Tool** (der Anbieter verwirft
   Links auf andere Origins). Kennt das Tool die Kennung nicht: leere Liste, kein Fehler.
 * Seit v0.23.0, alle optional: `at` (Zeitpunkt, ISO 8601 **mit Zeitzone**), `todo: true` (die Person muss noch etwas tun)
@@ -138,6 +138,24 @@ der Übersicht `answer` (Kennung des Eintrags, `[A-Za-z0-9_-]`, höchstens 64 Ze
 
 API: `issueAnswerRequest`, `verifyAnswerRequest`, `checkAnswer`, `parseAnswerForm`, `parseAnswerResult`, `fetchAnswerForm` (5 s),
 `submitAnswer` (20 s, das Tool verschickt vorher oft Mails). Bei `failed` nach `submit` kann die Antwort angekommen sein.
+
+## Gästeliste für Teilnehmende (ab v0.28.0)
+
+Zeigt ein Tool auf seiner Seite, wer noch dabei ist (rsvp-app: „Gästeliste sichtbar“), kann der Anbieter die Liste für die Terminseite
+der Android-App holen. Ein Tool, das mitmacht, setzt in der Übersicht `guests` (Kennung des Eintrags wie bei `answer`) und
+bietet `POST <Tool>/api/suite/guests`:
+
+* Anfrage: Header `{"alg":"EdDSA","typ":"suite-guests-request+v1","kid":"…"}`, Payload wie bei der Übersicht mit `nonce: "guests"`,
+  dazu `item`. Nur lesen, höchstens 60 Sekunden gültig.
+* Antwort: `{ "version": 1, "guests": [{ "name", "state", "count"?, "with"?, "brings"?, "note"? }] }`, höchstens 500. `state` ist `yes`,
+  `maybe`, `waitlist` oder `no`, `count` die Zahl der Personen ab zwei, `with` die Begleitungen, `note` etwa der Grund einer Absage.
+  Unbekannte Person oder Eintrag, keine sichtbare Liste: 404.
+* **Eine eigene Anfrage, weil hier andere Personen stehen:** Die Übersicht legt die App auf dem Gerät ab, die Gästeliste nicht. Weder
+  Anbieter noch App speichern oder protokollieren sie.
+* Das Tool liefert **nur, was die Person auf seiner Seite auch sieht**, prüft das jedes Mal neu und nennt nie Adressen, Telefonnummern
+  oder Allergien. Seine Formulare müssen den Gästen sagen, was davon sichtbar wird, auch bei Absagen.
+
+API: `issueGuestsRequest`, `verifyGuestsRequest`, `buildGuestList`, `parseGuestList`, `fetchGuestList` (5 s).
 
 ## Discovery
 

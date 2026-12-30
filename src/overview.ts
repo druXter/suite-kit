@@ -17,7 +17,8 @@ import { readLimitedText } from '../web/body.js'
  * - Antwort: JSON { version: 1, items: [...] } mit höchstens MAX_OVERVIEW_ITEMS Einträgen - nur Titel, kurze Angaben
  *   und Links ins Tool, keine Personen. Kennt das Tool die Person nicht: leere Liste. Links nur auf den Origin des
  *   Tools (parseOverviewResponse verwirft alles andere). Seit v0.23.0 optional: `at` (Zeitpunkt, für „Als Nächstes“),
- *   `todo` (die Person muss noch etwas tun) und `links` (weitere Knöpfe), seit v0.25.0 `answer` (answer.ts). Ältere
+ *   `todo` (die Person muss noch etwas tun) und `links` (weitere Knöpfe), seit v0.25.0 `answer` (answer.ts), seit
+ *   v0.28.0 `guests` (guests.ts). Ältere
  *   Anbieter übergehen sie.
  * - Einzelheiten (seit v0.26.0): Fragt der Anbieter mit `details: true`, legt das Tool `more` dazu (Ort, Ende, Beschreibung,
  *   eigene Angaben, Einlass-Code), etwa für die Terminseite der Android-App. Nur auf Anfrage, weil mehr über die Person
@@ -64,6 +65,8 @@ export type OverviewItem = {
   links?: OverviewLink[]
   /** Der Eintrag lässt sich über den Anbieter beantworten (answer.ts): seine Kennung beim Tool. */
   answer?: string
+  /** Zum Eintrag gibt es eine Gästeliste, die die Person sehen darf (guests.ts): seine Kennung beim Tool. */
+  guests?: string
   more?: OverviewDetails
 }
 export type OverviewResponse = { version: 1; items: OverviewItem[] }
@@ -192,6 +195,7 @@ export function buildOverviewResponse(items: OverviewItem[]): OverviewResponse {
         ...(item.todo ? { todo: true as const } : {}),
         ...(links.length ? { links } : {}),
         ...(isAnswerId(item.answer) ? { answer: item.answer } : {}),
+        ...(isAnswerId(item.guests) ? { guests: item.guests } : {}),
         ...(more ? { more } : {})
       }
     }).filter(item => item.title)
@@ -229,6 +233,7 @@ export function parseOverviewResponse(value: unknown, toolOrigin: string): Overv
       ...(entry.todo === true ? { todo: true as const } : {}),
       ...(links.length ? { links } : {}),
       ...(isAnswerId(entry.answer) ? { answer: entry.answer } : {}),
+      ...(isAnswerId(entry.guests) ? { guests: entry.guests } : {}),
       ...(more ? { more } : {})
     })
   }
