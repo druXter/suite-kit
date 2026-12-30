@@ -86,7 +86,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [N14](#n14-haushaltsbuch) | Neues Tool: Haushaltsbuch (Buchungen offline, Kontoauszug-Abgleich, Forderungen mit GiroCode, Depot, haushaltsbuch.ramonroeser.de) | neu (haushaltsbuch) | L | umgesetzt |
 | [N15](#n15-fints-im-haushaltsbuch) | FinTS-Abruf im Haushaltsbuch (Umsätze direkt von der Bank) | haushaltsbuch | M–L | offen (wartet auf Registrierung) |
 | [N16](#n16-live-ticker) | Neues Tool: Live-Ticker (Team schreibt, Zeitplan, Abstimmungstool und rsvp-app melden automatisch) | neu (ticker) + zeitplan, abstimmungstool, rsvp-app | L | umgesetzt (Phasen 1–5: Quellen Zeitplan, Abstimmungstool, rsvp-app; Push, Feed, Startseite-Block) |
-| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1.5 fertig) |
+| [N17](#n17-android-app-für-gästekonten) | Android-App für Gästekonten („Mein Konto“ mit allen genutzten Tools) | neu (konto-android) + konto | L | in Arbeit (Version 1.6 fertig) |
 | [N18](#n18-android-app-für-den-live-ticker) | Android-App für den Live-Ticker (Mitlesen, Mitteilungen, Widget; später Redaktion) | neu (Android) + ticker | M | offen |
 | [N19](#n19-android-app-für-die-inventur) | Android-App für die Inventur (Scanner, offline erfassen) | neu (Android) + inventur | L | offen |
 | [N20](#n20-konto) | Neues Tool: Konto (eine Anmeldung und „Mein Konto“ für alle Tools, löst rsvp-app als Zentrale ab) | neu (konto), suite-kit, alle Tools | L | in Arbeit (Phasen 0 bis 3 fertig) |
@@ -1345,6 +1345,10 @@ Tool-Knöpfe und Übersicht über die API, Mitteilungen an die App (heute Web Pu
 **Version 1.3 (2026-12-29):** Download-Seite in Konto (`/app`), Hinweis auf neue Versionen in der App, Mitteilungen nach Art und Vorlauf
 wählbar. Offen: Google verlangt für Apps außerhalb des Play Store künftig eine Registrierung des Entwicklerkontos, in Europa
 voraussichtlich ab 2027. Vorher klären, ob das kostenlose Konto für bis zu 20 Geräte reicht.
+
+**Version 1.6 (2026-12-30):** Gästeliste auf der Terminseite, wo die Veranstaltung sie ihren Gästen zeigt: Zusagen, Vielleicht, Warteliste,
+Absagen mit Grund. Eigene Anfrage zwischen Konto und Tool (suite-kit v0.28.0, `suite-guests-request`), weil dort andere Personen stehen
+und die Übersicht auf dem Gerät liegt. rsvp-app sagt im Formular und in der Datenschutzerklärung jetzt auch, dass Absagen und Gründe sichtbar sind.
 
 ### N18: Android-App für den Live-Ticker
 
