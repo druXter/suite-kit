@@ -110,6 +110,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [Q18](#q18-anmelden-mit-code-per-mail) | Anmelden mit Code per Mail statt Passwort (Gästekonten) | konto, suite-kit | M | umgesetzt (in Konto) |
 | [Q19](#q19-kalender-abo) | Kalender-Abo für eigene Termine und Schichten | konto | S–M | umgesetzt |
 | [Q20](#q20-antwort-ohne-anmeldung-in-mein-konto-speichern) | Antwort ohne Anmeldung nachträglich in „Mein Konto“ speichern | rsvp-app | S | umgesetzt |
+| [Q21](#q21-offene-abstimmungen-in-mein-konto) | Offene Abstimmungen in „Mein Konto“ und der App | rsvp-app, abstimmungstool | S | umgesetzt |
 
 ### Wo die Ideen ansetzen
 
@@ -1693,3 +1694,15 @@ selbst regelmäßig abruft. Je Tool für sich nutzbar.
 
 **Regeln:** Nie von selbst nach Adresse zuordnen (AUDIT-2026-11, R-01): Wer eine fremde Adresse eintippt, behielte
 seinen Link und läse das Profil. Nach dem Speichern gelten die Adresse des Kontos und ein neuer Link.
+
+### Q21: Offene Abstimmungen in „Mein Konto“
+
+*Aufgenommen 2026-12-30.* **Stand: umgesetzt am 2026-12-30** in rsvp-app und im Abstimmungstool.
+
+**Problem:** Abstimmungen zu einem Termin standen nur auf dessen Seite, die Übersicht in Konto und der App zeigte sie nicht.
+
+**Umsetzung:** rsvp-app fragt für zugesagte Termine beim Abstimmungstool nach, ob noch abgestimmt werden kann und ob die Person
+schon hat (`poll-status`), und zeigt eine offene Aufgabe und einen Knopf am Termin. Konto und App blieben unverändert.
+
+**Bewusst nicht:** eine eigene Übersicht des Abstimmungstools. Es wüsste nur von Abstimmungen „nur mit Konto“, an denen jemand
+schon teilgenommen hat, nicht, wer noch fehlt.
