@@ -108,7 +108,7 @@ Phase wie bei Seating/Zeitplan (Konzept, mehrere Schritte, eigene Tests).
 | [Q16](#q16-anmeldung-für-apps) | Anmeldung für eigene Apps mit Verwaltungskonto (Token statt Cookie) | suite-kit, alle Tools | M | offen (in Konto für die Übersicht umgesetzt) |
 | [Q17](#q17-meine-links-zuschicken) | „Meine Links zuschicken“: alle eigenen Links eines Tools per Mail | rsvp-app, Wichteln, Schichten, Termine, Seating | S–M | umgesetzt (2026-12-24) |
 | [Q18](#q18-anmelden-mit-code-per-mail) | Anmelden mit Code per Mail statt Passwort (Gästekonten) | konto, suite-kit | M | umgesetzt (in Konto) |
-| [Q19](#q19-kalender-abo) | Kalender-Abo für eigene Termine und Schichten | rsvp-app, schichten | S–M | offen |
+| [Q19](#q19-kalender-abo) | Kalender-Abo für eigene Termine und Schichten | konto | S–M | umgesetzt |
 | [Q20](#q20-antwort-ohne-anmeldung-in-mein-konto-speichern) | Antwort ohne Anmeldung nachträglich in „Mein Konto“ speichern | rsvp-app | S | umgesetzt |
 
 ### Wo die Ideen ansetzen
@@ -1671,7 +1671,11 @@ damit andere Tools ihn auch allein nutzen können. Löst einen Teil der Anmeldun
 
 ### Q19: Kalender-Abo
 
-*Aufgenommen 2026-12-24.* **Stand: offen.**
+*Aufgenommen 2026-12-24.* **Stand: umgesetzt am 2026-12-30** in Konto.
+
+**Umgesetzt:** Ein Link in Konto für alle verbundenen Tools statt je Tool einer, weil Konto die Einträge ohnehin abfragt. Wer kein
+Konto hat, bekommt weiter die einzelnen Kalenderdateien. Einzelheiten im README von Konto, Erzeuger in `suite-kit/web`
+(`buildCalendar`, v0.27.0).
 
 **Problem:** Kalenderdateien gibt es nur einzeln, spätere Änderungen kommen nicht im eigenen Kalender an.
 
