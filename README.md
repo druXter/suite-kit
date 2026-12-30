@@ -317,6 +317,9 @@ Was jedes Tool braucht und überall gleich funktionieren muss, kommt aus suite-k
     JSON nach festem Schema, keine Weiterleitungen, Fehler ins Log nur mit Statuscode und Fehlerkennung).
     Eingerichtet über `OPENAI_API_KEY`, optional `OPENAI_MODEL` (Voreinstellung `gpt-6-luna`),
     `OPENAI_REASONING_EFFORT` (`none`) und `OPENAI_BASE_URL` (Attrappe in Tests). Regeln in KONVENTIONEN.md, „KI-Funktionen“.
+* `suite-kit/web`: `buildCalendar(entries, { name, tool, refreshMinutes })` (seit v0.27.0) - Kalender zum Abonnieren oder
+  Herunterladen (iCalendar), mit maskierten Texten und Umbruch nach Bytes; dazu `CALENDAR_CONTENT_TYPE`. Neue Kalender
+  damit bauen, nicht mit einer weiteren eigenen Fassung.
 * `suite-kit/ui`: `ProofOfWork` - ins Formular setzen, rechnet die Aufgabe im Hintergrund.
 * `suite-kit/ui`: `EmbedHeight` - auf jeder einbettbaren Seite (Idee Q10): meldet eingebettet ihre Höhe per
   `postMessage` (`{ type: 'suite:height', height }`) an die einbettende Seite und hebt dafür `min-height` am `<body>`
